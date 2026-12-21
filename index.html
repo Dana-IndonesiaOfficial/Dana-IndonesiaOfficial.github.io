@@ -1,310 +1,610 @@
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="light">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <title>LoelzSec Controller</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%23d4481c'/><path d='M12 4.5l5.6 2.2v4.5c0 3.5-2.3 6.4-5.6 7.7-3.3-1.3-5.6-4.2-5.6-7.7V6.7L12 4.5z' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/><circle cx='12' cy='11' r='1.5' fill='white'/></svg>">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23000'/><path d='M12 4l6.5 2.6v5c0 3.9-2.7 6.9-6.5 8.4-3.8-1.5-6.5-4.5-6.5-8.4v-5L12 4z' fill='%232f7bff' fill-opacity='.3' stroke='%235cc8ff' stroke-width='1.6' stroke-linejoin='round'/><circle cx='12' cy='11' r='1.8' fill='%235cc8ff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
-:root,[data-bs-theme=light]{
-  --lz:#d4481c;
-  --bs-body-font-family:"Ubuntu","Cantarell","Noto Sans","DejaVu Sans",system-ui,sans-serif;
-  --bs-font-monospace:"Ubuntu Mono","DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;
-  --bs-body-font-size:.9375rem;
-  --bs-body-bg:#f3f2f0;
-  --bs-body-color:#2e3436;
-  --bs-secondary-color:#6a6d70;
-  --bs-border-color:#d9d6d1;
-  --bs-border-color-translucent:rgba(46,52,54,.1);
-  --bs-border-radius:.4rem;
-  --bs-primary:#d4481c;
-  --bs-primary-rgb:212,72,28;
-  --bs-link-color:#d4481c;
-  --bs-link-hover-color:#b53b14;
-  --nav-h:3.5rem;
+:root{
+  --bg:#000;--side:#06080f;--s1:#0a0e18;--s2:#0f1523;--s3:#161e30;
+  --ln:#151c2e;--ln2:#243252;
+  --tx:#eaf1ff;--mu:#8393b4;--mu2:#586888;
+  --ac:#2f7bff;--ac2:#5cc8ff;--ok:#2dd4a0;--wn:#ffb340;--bd:#ff5a6a;
+  --side-w:288px;--top-h:58px;--r:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  color-scheme:dark;
 }
-body{-webkit-font-smoothing:antialiased}
-.btn{font-weight:500}
-.btn-primary{--bs-btn-bg:#d4481c;--bs-btn-border-color:#d4481c;--bs-btn-color:#fff;
-  --bs-btn-hover-bg:#bb3d15;--bs-btn-hover-border-color:#b13912;--bs-btn-hover-color:#fff;
-  --bs-btn-active-bg:#a43611;--bs-btn-active-border-color:#a43611;--bs-btn-active-color:#fff;
-  --bs-btn-disabled-bg:#d4481c;--bs-btn-disabled-border-color:#d4481c;--bs-btn-focus-shadow-rgb:212,72,28}
-.btn-outline-secondary{--bs-btn-bg:#fff;--bs-btn-color:#3d3846;--bs-btn-border-color:#c9c5bf;
-  --bs-btn-hover-bg:#ebe9e5;--bs-btn-hover-color:#241f31;--bs-btn-hover-border-color:#b4afa8;
-  --bs-btn-active-bg:#dedbd5;--bs-btn-active-color:#241f31;--bs-btn-active-border-color:#a8a39b;
-  --bs-btn-focus-shadow-rgb:94,92,100}
-.btn-outline-danger{--bs-btn-bg:#fff}
-.form-control:focus{border-color:#e58a6b;box-shadow:0 0 0 .2rem rgba(212,72,28,.15)}
-.form-control:focus ~ label{color:var(--bs-secondary-color)}
+*{box-sizing:border-box;margin:0;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent}
+html,body{height:100%;background:#000}
+body{color:var(--tx);font-family:"TikTok Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+b{font-weight:600}
+.hid{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
 
-/* ikon buatan sendiri (sprite SVG di atas) */
-.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
-.ic-lg{width:1.5rem;height:1.5rem}
+.ic{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
 
-/* bilah atas */
-.app-nav{min-height:var(--nav-h);padding:0}
-.brand-mark{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.45rem;background:var(--lz);color:#fff}
-.brand-mark .ic{width:1.25rem;height:1.25rem}
-.conn{font-weight:500;font-size:.8rem;padding:.4em .8em;display:inline-flex;align-items:center;gap:.45em}
-.conn::before{content:"";width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.85}
+/* ===== kerangka ===== */
+.app{height:100dvh;display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);background:#000}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;height:100dvh;background:#000}
 
-/* tata letak */
-.app-main{padding:1rem}
-.card{--bs-card-bg:#fff;--bs-card-border-color:#d9d6d1;--bs-card-cap-bg:#faf9f8;--bs-card-border-radius:.5rem;--bs-card-inner-border-radius:calc(.5rem - 1px);box-shadow:0 1px 1px rgba(0,0,0,.03)}
-.card-header{font-weight:500;padding:.6rem 1rem}
-.map-card{position:relative;overflow:hidden}
-@media (min-width:992px){
-  .map-card{height:calc(100dvh - var(--nav-h) - 2rem)}
-  .side-col{max-height:calc(100dvh - var(--nav-h) - 2rem);overflow-y:auto;padding-right:.25rem}
-}
-@media (max-width:991.98px){.map-card{height:56dvh;min-height:320px}}
+/* ===== bar samping (solid, tidak transparan) ===== */
+.side{position:relative;z-index:60;background:var(--side);border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0;height:100dvh;opacity:1}
+.sd-head{display:flex;align-items:center;gap:12px;padding:0 16px;padding-top:env(safe-area-inset-top);height:calc(var(--top-h) + env(safe-area-inset-top));border-bottom:1px solid var(--ln);flex:none}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#12306b,#0a1a3d);border:1px solid var(--ln2);display:grid;place-items:center;color:var(--ac2);flex:none;box-shadow:0 0 22px rgba(47,123,255,.25)}
+.logo .ic{width:1.35em;height:1.35em}
+.sd-head .bn{line-height:1.2;flex:1;min-width:0}
+.sd-head .bn b{display:block;font-size:15px;letter-spacing:.01em}
+.sd-head .bn small{color:var(--mu);font-size:11.5px}
+.icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mu);transition:.15s;flex:none}
+.icon-btn:hover{background:var(--s2);color:var(--tx)}
+#drClose{display:none}
 
-/* peta */
-#map{position:absolute;inset:0;z-index:0;background:#e9e6e1}
-.ov{position:absolute;z-index:2}
-.ov-tl{left:.75rem;top:.75rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
-.ov-tr{right:.75rem;top:.75rem}
-.hud{display:flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--bs-border-color);border-radius:.4rem;padding:.3rem .65rem;box-shadow:0 1px 3px rgba(0,0,0,.14);font-family:var(--bs-font-monospace);font-size:1.08rem}
-.ov-tr .btn,.ov-tl .btn-group .btn{--bs-btn-bg:#fff;--bs-btn-border-color:#cfcbc5;--bs-btn-hover-bg:#f1efec;--bs-btn-color:#3d3846}
-.btn-check:checked + .btn{background:#3d3846!important;color:#fff!important;border-color:#3d3846!important}
-.map-empty{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;pointer-events:none}
-.map-empty .msg{display:flex;align-items:center;gap:.65rem;max-width:26rem;background:#fff;border:1px solid var(--bs-border-color);border-radius:.5rem;padding:.7rem 1rem;box-shadow:0 2px 10px rgba(0,0,0,.14)}
-.map-empty.slim{inset:auto 4.5rem 2.6rem .75rem;justify-content:flex-start;padding:0}
-.map-empty.gone{display:none}
-.pin{filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
-.leaflet-touch .leaflet-bar{border:1px solid #cfcbc5;box-shadow:0 1px 3px rgba(0,0,0,.14);border-radius:.4rem}
-.leaflet-touch .leaflet-bar a:first-child{border-radius:.4rem .4rem 0 0}
-.leaflet-touch .leaflet-bar a:last-child{border-radius:0 0 .4rem .4rem}
-.leaflet-container{font-family:var(--bs-body-font-family)}
+.nav{flex:1;min-height:0;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.nav-cap{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu2);padding:10px 10px 6px}
+.nav-cap:first-child{padding-top:0}
+.nl{position:relative;display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:13px;color:var(--mu);border:1px solid transparent;transition:background .18s,color .18s,border-color .18s}
+.nl .ib{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--s2);color:var(--mu);flex:none;transition:.2s}
+.nl .ib .ic{width:1.3em;height:1.3em}
+.nl .tt{flex:1;min-width:0;line-height:1.25}
+.nl .tt b{display:block;font-size:14px;color:var(--tx);font-weight:600}
+.nl .tt small{display:block;font-size:11.5px;color:var(--mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl:hover{background:var(--s1);border-color:var(--ln)}
+.nl:hover .ib{color:var(--ac2)}
+.nl[aria-current=page]{background:linear-gradient(90deg,rgba(47,123,255,.2),rgba(47,123,255,.05));border-color:rgba(47,123,255,.4)}
+.nl[aria-current=page] .ib{background:var(--ac);color:#fff;box-shadow:0 4px 16px rgba(47,123,255,.45)}
+.nl[aria-current=page] .tt small{color:var(--mu)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--wn);box-shadow:0 0 0 3px rgba(255,179,64,.18);flex:none}
 
-/* telemetri */
-.kv{margin:0}
-.kv .row-i{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-top:1px solid var(--bs-border-color-translucent)}
-.kv dt{margin:0;font-weight:400;color:var(--bs-secondary-color);white-space:nowrap}
-.kv dd{margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere}
-.mono{font-family:var(--bs-font-monospace);font-size:1.07em}
+.sd-foot{flex:none;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln)}
+.dev{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;background:var(--s1);border:1px solid var(--ln)}
+.dev .ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--s3);color:var(--ac2);flex:none}
+.dev .tt{flex:1;line-height:1.25;min-width:0}
+.dev .tt b{display:block;font-size:13px}
+.dev .tt small{font-size:11.5px;color:var(--mu)}
+.dev .bt{font-family:var(--mono);font-size:12.5px;color:var(--tx)}
+
+.scrim{display:none}
+
+/* ===== top bar ===== */
+.top{display:flex;align-items:center;gap:12px;padding:0 18px;padding-top:env(safe-area-inset-top);height:calc(var(--top-h) + env(safe-area-inset-top));background:#000;border-bottom:1px solid var(--ln);flex:none}
+.burger{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--ln2);background:var(--s1);place-content:center;gap:4px;flex:none;transition:.2s}
+.burger:hover{background:var(--s2)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--tx)}
+.burger span:nth-child(2){width:12px}
+.pt{flex:1;min-width:0;line-height:1.2}
+.pt b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt small{color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--ln2);background:var(--s1);color:var(--mu);transition:.3s;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.on{color:var(--ok);border-color:rgba(45,212,160,.4);background:rgba(45,212,160,.08)}
+.pill.on::before{animation:pulse 1.8s infinite}
+.pill.wait{color:var(--wn);border-color:rgba(255,179,64,.4);background:rgba(255,179,64,.08)}
+.pill.err{color:var(--bd);border-color:rgba(255,90,106,.45);background:rgba(255,90,106,.08)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 currentColor}70%,100%{box-shadow:0 0 0 7px transparent}}
+
+/* ===== halaman ===== */
+.content{flex:1;min-height:0;position:relative;z-index:0;isolation:isolate;background:#000}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;padding-bottom:env(safe-area-inset-bottom)}
+.page.on{display:block;animation:rise .3s ease}
+.page.map-pg.on{display:flex;flex-direction:column}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:620px;margin:0 auto;padding:26px 18px 44px}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:24px}
+.hero .big{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#12306b,#0a1a3d);border:1px solid var(--ln2);color:var(--ac2);margin-bottom:12px;box-shadow:0 0 44px rgba(47,123,255,.28)}
+.hero .big .ic{width:2.5em;height:2.5em;stroke-width:1.5}
+.hero.warn .big{background:linear-gradient(145deg,#4a2a06,#25140a);color:var(--wn);box-shadow:0 0 44px rgba(255,179,64,.22);border-color:#5b3a12}
+.hero.bad .big{background:linear-gradient(145deg,#4a1220,#220a12);color:var(--bd);box-shadow:0 0 44px rgba(255,90,106,.22);border-color:#5b1b2a}
+.hero h1{font-size:23px;font-weight:800;letter-spacing:-.01em}
+.hero p{color:var(--mu);max-width:30rem}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+.card+.card{margin-top:12px}
+.lab{display:block;color:var(--mu);font-size:12px;font-weight:500;margin-bottom:8px}
+.hint{font-size:12px;color:var(--mu);margin-top:14px;line-height:1.6;text-align:center}
+.last{font-size:12px;color:var(--mu);text-align:center;margin-top:14px;min-height:18px}
+.last b{color:var(--ok);font-weight:600}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--ln2);background:var(--s2);font-weight:600;font-size:15px;transition:background .15s,border-color .15s,transform .1s,box-shadow .2s}
+.btn .ic{width:1.3em;height:1.3em}
+.btn:hover{background:var(--s3);border-color:#33466f}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 8px 26px rgba(47,123,255,.32)}
+.btn.pri:hover{background:#4a8dff}
+.btn.bad{background:var(--bd);border-color:var(--bd);color:#fff;box-shadow:0 8px 26px rgba(255,90,106,.28)}
+.btn.bad:hover{background:#ff6d7b}
+.btn.sm{padding:11px 14px;font-size:13px;border-radius:12px}
+.stack{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* senter */
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:18px;border-radius:16px;border:1px solid var(--ln2);background:var(--s1);text-align:left;transition:.2s}
+.tgl:hover{border-color:#33466f}
+.tgl:active{transform:scale(.985)}
+.tgl .tt b{display:block;font-size:16px}
+.tgl .tt small{color:var(--mu);font-size:12.5px}
+.sw{width:56px;height:32px;border-radius:99px;background:var(--s3);border:1px solid var(--ln2);position:relative;flex:none;transition:.25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s}
+.tgl.on{border-color:var(--wn);background:rgba(255,179,64,.07)}
+.tgl.on .sw{background:var(--wn);border-color:var(--wn)}
+.tgl.on .sw::after{transform:translateX(24px)}
+
+/* kunci */
+.composer{display:flex;align-items:flex-end;gap:8px;background:var(--s2);border:1px solid var(--ln2);border-radius:15px;padding:7px 7px 7px 14px;transition:border-color .2s}
+.composer:focus-within{border-color:var(--ac)}
+.composer textarea{flex:1;min-width:0;background:none;border:0;outline:0;resize:none;padding:9px 0;line-height:1.45;height:84px}
+.composer textarea::placeholder{color:var(--mu2)}
+.lockbtn{height:46px;padding:0 17px;border-radius:11px;background:var(--bd);color:#fff;display:flex;align-items:center;gap:8px;font-weight:700;flex:none;transition:background .2s,transform .1s}
+.lockbtn:hover{background:#ff6d7b}
+.lockbtn:active{transform:scale(.95)}
+.lockbtn.armed{background:#ff2e44;animation:armed .7s ease-in-out infinite alternate}
+@keyframes armed{to{box-shadow:0 0 0 6px rgba(255,90,106,.3)}}
+.qc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qc button{padding:7px 13px;border-radius:99px;border:1px solid var(--ln2);background:var(--s2);color:var(--mu);font-size:12.5px;transition:.15s}
+.qc button:hover{border-color:var(--ac2);color:var(--tx)}
+
+/* suara */
+.volrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:600}
+.volrow .v{font-family:var(--mono);color:var(--ac2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:7px;background:linear-gradient(90deg,var(--ac) var(--v,100%),var(--s3) var(--v,100%));outline:0;display:block;margin:4px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--ac);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:5px solid var(--ac);cursor:pointer}
+.drop{display:flex;align-items:center;gap:12px;padding:16px;border:1px dashed var(--ln2);border-radius:13px;color:var(--mu);cursor:pointer;transition:.2s;margin-bottom:12px}
+.drop:hover,.drop:focus-within{border-color:var(--ac2);color:var(--tx)}
+.drop .ic{width:1.6em;height:1.6em;color:var(--ac2)}
+.snd-s{margin-top:14px;display:grid;gap:4px;font-size:12.5px}
+.snd-s #sndSt{color:var(--mu)}
+
+/* info */
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.kv div:last-child{border-bottom:0}
+.kv dt{color:var(--mu);white-space:nowrap}
+.kv dd{text-align:right;font-weight:500;overflow-wrap:anywhere}
+.mono{font-family:var(--mono);font-size:12.5px}
 #sIp{cursor:copy}
-.bat-pct{min-width:3rem;text-align:right;font-weight:500}
-.progress{--bs-progress-height:.6rem;--bs-progress-bg:#e8e5e0}
-
-/* perintah */
-.cmd-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.cmd-grid .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem .5rem}
 
 /* log */
-.log{font-family:var(--bs-font-monospace);font-size:1rem;line-height:1.35;max-height:12rem;overflow-y:auto}
-.ln{padding:.1rem 0}
-.ln time{color:var(--bs-secondary-color);margin-right:.6rem}
-.ln-ok span{color:var(--bs-success)}
-.ln-er span{color:var(--bs-danger)}
-.ln-wn span{color:var(--bs-warning-text-emphasis)}
+.lh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lh span{color:var(--mu);font-size:12.5px}
+.log{font-family:var(--mono);font-size:12px}
+.ln{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(36,50,82,.7)}
+.ln time{color:var(--mu2);flex:none}
+.ln-ok span{color:var(--ok)}.ln-er span{color:var(--bd)}.ln-wn span{color:var(--wn)}
+.log:empty::before{content:"Belum ada aktivitas";color:var(--mu2)}
+
+/* ===== halaman lacak ===== */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 18px 0;flex:none}
+.st{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.st-h{display:flex;align-items:center;gap:7px;color:var(--mu);font-size:12px;font-weight:500}
+.st-h .ic{color:var(--ac2)}
+.st-v{font-size:22px;font-weight:700;line-height:1.15;display:flex;align-items:center;gap:8px;min-height:26px;white-space:nowrap}
+.st-v .ic{width:1.1em;height:1.1em;color:var(--mu)}
+.st-s{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px;min-height:20px}
+.st-s b{color:var(--tx);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--s3);color:var(--mu);transition:.3s}
+.chip.ok{background:rgba(45,212,160,.14);color:var(--ok)}
+.chip.warn{background:rgba(255,179,64,.14);color:var(--wn)}
+.chip.bad{background:rgba(255,90,106,.14);color:var(--bd)}
+.st-v .chip{font-size:13px;padding:3px 11px}
+.bar{height:5px;border-radius:5px;background:var(--s3);overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;width:0;border-radius:5px;background:var(--ok);transition:width .7s cubic-bezier(.4,0,.2,1),background .3s}
+.bar i.mid{background:var(--wn)}.bar i.low{background:var(--bd)}
+.lv-ok{color:var(--ok)}.lv-wn{color:var(--wn)}.lv-bd{color:var(--bd)}
+.alert{margin:12px 18px 0;padding:10px 13px;border-radius:11px;background:rgba(255,179,64,.1);border:1px solid rgba(255,179,64,.35);color:#ffd08a;display:flex;gap:9px;font-size:12.5px;align-items:flex-start;flex:none}
+.alert .ic{margin-top:2px}
+
+.mapwrap{position:relative;isolation:isolate;z-index:0;flex:1;min-height:340px;margin:14px 18px 18px;border:1px solid var(--ln2);border-radius:16px;overflow:hidden;background:#05070d}
+#map{position:absolute;inset:0;z-index:0;background:#05070d}
+.ov{position:absolute;z-index:500}
+.tl{left:10px;top:10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tr{right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.hud{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:11px;background:#000;border:1px solid var(--ln2);font-family:var(--mono);font-size:12.5px}
+.hud .ic{color:var(--ac2)}
+.seg{position:relative;display:flex;padding:3px;gap:2px;border-radius:11px;background:#000;border:1px solid var(--ln2)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:6px 13px;border-radius:8px;color:var(--mu);font-weight:600;font-size:12px;cursor:pointer;transition:.2s}
+.seg input:checked+label{background:var(--ac);color:#fff}
+.seg input:focus-visible+label{outline:2px solid var(--ac2)}
+.fab{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#000;border:1px solid var(--ln2);color:var(--tx);transition:.15s}
+.fab:hover{background:var(--s3)}
+.fab:active{transform:scale(.92)}
+.empty{position:absolute;inset:0;z-index:400;display:grid;place-items:center;padding:20px;pointer-events:none;background:rgba(0,0,0,.55)}
+.empty.gone{display:none}
+.empty .msg{display:flex;align-items:center;gap:10px;max-width:24rem;background:#000;border:1px solid var(--ln2);border-radius:13px;padding:12px 16px}
+.empty .msg .ic{color:var(--ac2)}
+.empty.slim{inset:auto 56px 38px 10px;display:flex;justify-content:flex-start;padding:0;background:none}
+.pinw{position:relative;width:32px;height:34px}
+.pinw .halo{position:absolute;left:50%;bottom:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ac2);opacity:.55;animation:halo 2.2s ease-out infinite}
+.pinw svg{position:absolute;inset:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+@keyframes halo{to{transform:scale(3.8);opacity:0}}
+.leaflet-container{font-family:inherit;background:#05070d}
+.leaflet-touch .leaflet-bar{border:1px solid var(--ln2);box-shadow:none;border-radius:11px;overflow:hidden}
+.leaflet-bar a,.leaflet-bar a:hover{background:#000;color:var(--tx);border-color:var(--ln2)}
+.leaflet-bar a:hover{background:var(--s3)}
+.leaflet-control-attribution{background:rgba(0,0,0,.75)!important;color:var(--mu)!important;font-size:10px}
+.leaflet-control-attribution a{color:var(--ac2)!important}
+.leaflet-control-scale-line{background:rgba(0,0,0,.75);color:var(--tx);border-color:var(--mu);font-size:10px}
+.leaflet-tooltip{background:var(--s2);color:var(--tx);border:1px solid var(--ln2);box-shadow:none}
+.leaflet-tooltip-top:before{border-top-color:var(--ln2)}
+
+/* toast */
+.toasts{position:fixed;z-index:200;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;max-width:92vw}
+.toast{padding:10px 16px;border-radius:11px;background:var(--s3);border:1px solid var(--ln2);box-shadow:0 10px 30px rgba(0,0,0,.7);animation:tin .25s ease both;font-weight:500}
+.toast.bad{border-color:var(--bd);background:#2a1018}
+.toast.out{animation:tout .25s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(6px)}}
+
+/* ===== responsif ===== */
+@media(max-width:1023.98px){
+  .app{display:block}
+  .side{position:fixed;z-index:60;top:0;bottom:0;left:0;width:min(86vw,320px);visibility:hidden;transform:translateX(-102%);transition:transform .3s cubic-bezier(.4,0,.2,1),visibility 0s .3s;background:var(--side)}
+  .app.open .side{visibility:visible;transform:none;transition:transform .3s cubic-bezier(.4,0,.2,1),visibility 0s;box-shadow:16px 0 50px #000}
+  .scrim{display:block;position:fixed;inset:0;z-index:55;background:#000;opacity:0;pointer-events:none;transition:opacity .3s}
+  .app.open .scrim{opacity:.78;pointer-events:auto}
+  .burger{display:grid}
+  #drClose{display:grid}
+}
+@media(max-width:899.98px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:599.98px){
+  .top{padding:0 12px}
+  .stats{padding:12px 12px 0;gap:8px}
+  .st{padding:10px 12px}
+  .st-v{font-size:19px}
+  .alert{margin:10px 12px 0}
+  .mapwrap{margin:12px 12px 14px;min-height:320px;border-radius:14px}
+  .wrap{padding:20px 14px 40px}
+  .hero .big{width:74px;height:74px;border-radius:23px}
+  .hero h1{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- sprite ikon: digambar sendiri, 24x24, garis 1.8 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 3.2l6.6 2.6v5.3c0 4.2-2.8 7.6-6.6 9.1-3.8-1.5-6.6-4.9-6.6-9.1V5.8L12 3.2z"/><circle cx="12" cy="10.2" r="1.9"/><path d="M12 12.1v3"/></symbol>
-    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3.2M12 18.8V22M2 12h3.2M18.8 12H22"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 16.5V11a5.8 5.8 0 1 1 11.6 0v5.5l1.7 2H4.5l1.7-2z"/><path d="M10 21.2a2.2 2.2 0 0 0 4 0"/><path d="M3 8.8a9.6 9.6 0 0 1 2-3.5M21 8.8a9.6 9.6 0 0 0-2-3.5"/></symbol>
-    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.6"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.5" width="14.4" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.6v2.6"/></symbol>
-    <symbol id="i-torch" viewBox="0 0 24 24"><path d="M7 2.8h10v3.8l-2 2.1V19.8a1.7 1.7 0 0 1-1.7 1.7h-2.6A1.7 1.7 0 0 1 9 19.8V8.7L7 6.6V2.8z"/><path d="M12 12.2v2.8M7 6.2h10"/></symbol>
-    <symbol id="i-vibrate" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="2.2"/><path d="M4.8 9v6M2.2 10.6v2.8M19.2 9v6M21.8 10.6v2.8"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6.2l10-2.2v11.5"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 11.4L20.5 4l-5.6 16.2-3.3-6.4-8.1-2.4z"/><path d="M11.6 13.8L20.5 4"/></symbol>
-    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.8 5.6L4.8 9.5l4 3.9"/><path d="M4.8 9.5h9.2a5.2 5.2 0 0 1 0 10.4h-3"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.8" y="8.8" width="11" height="11" rx="2.2"/><path d="M15.2 8.8V6.8a2.2 2.2 0 0 0-2.2-2.2H6.8a2.2 2.2 0 0 0-2.2 2.2V13a2.2 2.2 0 0 0 2.2 2.2h2"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.8 4.5h5.7v5.7M19.5 4.5l-8.2 8.2"/><path d="M17 14.2v3.3a2.2 2.2 0 0 1-2.2 2.2H6.5a2.2 2.2 0 0 1-2.2-2.2V9.2A2.2 2.2 0 0 1 6.5 7h3.3"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.8 7h14.4M9.6 7V5.3a1 1 0 0 1 1-1h2.8a1 1 0 0 1 1 1V7M6.6 7l.8 11.2a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8L17.4 7M10.3 11v5.2M13.7 11v5.2"/></symbol>
-    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.8" y="7.2" width="16" height="9.6" rx="2.2"/><path d="M21.4 10.4v3.2"/><path d="M6 10.5v3M9 10.5v3" opacity=".55"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.8L6 13.4h5.2l-.9 7.8 7.4-10.8h-5.3l.8-7.6z"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.8 9.2a13.6 13.6 0 0 1 18.4 0M5.8 12.6a9.2 9.2 0 0 1 12.4 0M8.8 16a4.8 4.8 0 0 1 6.4 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-cell" viewBox="0 0 24 24"><path d="M5 19.5v-3.2M10 19.5v-6.6M15 19.5V9.4M20 19.5V4.8"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2s-6.6-5.6-6.6-11.3a6.6 6.6 0 0 1 13.2 0c0 5.7-6.6 11.3-6.6 11.3z"/><circle cx="12" cy="9.9" r="2.4"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.5 2.3 3.8 5.2 3.8 8.6s-1.3 6.3-3.8 8.6c-2.5-2.3-3.8-5.2-3.8-8.6S9.5 5.7 12 3.4z"/></symbol>
-    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.2l9 15.6H3l9-15.6z"/><path d="M12 10v4.2M12 17v.2"/></symbol>
-    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.8 12.2h4.2l2.3-6.2 4.4 12 2.5-5.8h5"/></symbol>
-    <symbol id="i-command" viewBox="0 0 24 24"><rect x="3" y="4.8" width="18" height="14.4" rx="2.4"/><path d="M7.2 9.8l3.2 2.2-3.2 2.2M12.8 14.6h4"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2.8l7.2 2.9v5.6c0 4.5-3 8-7.2 9.9-4.2-1.9-7.2-5.4-7.2-9.9V5.7L12 2.8z" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="10.4" r="2.1"/><path d="M12 12.5v3.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.4 16.8v-5.2a5.6 5.6 0 0111.2 0v5.2l1.6 2H4.8l1.6-2z" fill="currentColor" fill-opacity=".2"/><path d="M10 21.3a2.2 2.2 0 004 0"/><path d="M3.2 9.4a9.4 9.4 0 011.9-3.6M20.8 9.4a9.4 9.4 0 00-1.9-3.6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.8" y="5.8" width="12.4" height="12.4" rx="3.2" fill="currentColor" fill-opacity=".2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="10.2" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M8.2 10.4V7.9a3.8 3.8 0 017.6 0v2.5"/><path d="M12 14.4v2.6"/></symbol>
+    <symbol id="i-torch" viewBox="0 0 24 24"><path d="M8 2.8h8l-1.2 4.2H9.2L8 2.8z"/><path d="M9.2 7h5.6v11.6a2.4 2.4 0 01-2.4 2.4h-.8a2.4 2.4 0 01-2.4-2.4V7z" fill="currentColor" fill-opacity=".2"/><path d="M12 10.6v2.8"/></symbol>
+    <symbol id="i-vibrate" viewBox="0 0 24 24"><rect x="8.2" y="3.6" width="7.6" height="16.8" rx="2.4" fill="currentColor" fill-opacity=".2"/><path d="M4.8 9v6M2.4 10.6v2.8M19.2 9v6M21.6 10.6v2.8"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.6h3l4.6-3.6v12L7 14.4H4a1 1 0 01-1-1v-3.8a1 1 0 011-1z" fill="currentColor" fill-opacity=".2"/><path d="M15.2 9.4a3.8 3.8 0 010 5.2M18 6.8a7.4 7.4 0 010 10.4"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.6V6l10-2.2v11.8"/><circle cx="6.6" cy="17.6" r="2.4" fill="currentColor" fill-opacity=".2"/><circle cx="16.6" cy="15.6" r="2.4" fill="currentColor" fill-opacity=".2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.8 3.2L3.4 9.8l6.6 3 3 6.6 7.8-16.2z" fill="currentColor" fill-opacity=".2"/><path d="M20.8 3.2L10 12.8"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20.2 12a8.2 8.2 0 11-2.6-6"/><path d="M20.4 3.6v4.6h-4.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M15 9V7a3 3 0 00-3-3H7a3 3 0 00-3 3v5a3 3 0 003 3h2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v3.5a2.5 2.5 0 01-2.5 2.5h-9A2.5 2.5 0 014 17.5v-9A2.5 2.5 0 016.5 6H10"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5a1 1 0 011-1h3a1 1 0 011 1v2"/><path d="M6.5 7l.9 11.5a2 2 0 002 1.8h5.2a2 2 0 002-1.8L17.5 7" fill="currentColor" fill-opacity=".2"/><path d="M10.5 11v5M13.5 11v5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M22 10.5v3M6 10.6v2.8M9.6 10.6v2.8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5L5.5 13.2h5.6l-.9 8.3 8.3-11h-5.7l.7-8z" fill="currentColor" fill-opacity=".2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.8 9.4a13.4 13.4 0 0118.4 0M5.8 12.7a9 9 0 0112.4 0M8.8 16a4.7 4.7 0 016.4 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cell" viewBox="0 0 24 24"><path d="M5 19.5v-3M10 19.5v-6.5M15 19.5V9.5M20 19.5V4.5" stroke-width="2.4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="currentColor" fill-opacity=".12"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.2 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.2-3.6-8.6S9.6 5.8 12 3.4z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.4s-6.6-5.4-6.6-11a6.6 6.6 0 0113.2 0c0 5.6-6.6 11-6.6 11z" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="10.3" r="2.3"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9.2 15.8H2.8L12 4z" fill="currentColor" fill-opacity=".2"/><path d="M12 10v4M12 17.2v.1"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.6 12.4h4.2l2.4-6.4 4.4 12 2.5-5.6h5.3"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5" fill="currentColor" fill-opacity=".2"/><path d="M7.6 9.6l2.6 2.4-2.6 2.4M12.6 14.6h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="currentColor" fill-opacity=".2"/><path d="M12 11.2v5M12 7.9v.1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.6" y="2.8" width="10.8" height="18.4" rx="3" fill="currentColor" fill-opacity=".2"/><path d="M10.6 18.2h2.8"/></symbol>
   </defs>
 </svg>
 
-<nav class="navbar app-nav bg-white border-bottom">
-  <div class="container-fluid">
-    <a class="navbar-brand d-flex align-items-center gap-2 py-0 me-0" href="./">
-      <span class="brand-mark"><svg class="ic"><use href="#i-logo"/></svg></span>
-      <span class="lh-1">
-        <span class="fw-bold">LoelzSec</span>
-        <span class="d-block small text-body-secondary fw-normal mt-1">Controller</span>
-      </span>
-    </a>
-    <span id="conn" class="badge rounded-pill conn text-bg-secondary"><span id="connT">Terputus</span></span>
-  </div>
-</nav>
+<div class="app" id="app">
 
-<main class="app-main container-fluid">
-  <div class="row g-3">
-
-    <div class="col-lg-8 col-xl-9">
-      <section class="card map-card" aria-label="Peta lokasi">
-        <div id="map"></div>
-
-        <div class="ov ov-tl">
-          <div class="hud"><svg class="ic text-primary"><use href="#i-pin"/></svg><span id="coord">--, --</span></div>
-          <div class="btn-group btn-group-sm shadow-sm" role="group" aria-label="Jenis peta">
-            <input type="radio" class="btn-check" name="lyr" id="lyrMap" value="map" checked>
-            <label class="btn btn-light border" for="lyrMap">Peta</label>
-            <input type="radio" class="btn-check" name="lyr" id="lyrSat" value="sat">
-            <label class="btn btn-light border" for="lyrSat">Satelit</label>
-          </div>
-        </div>
-
-        <div class="ov ov-tr btn-group-vertical shadow-sm" role="group" aria-label="Aksi peta">
-          <button type="button" id="fCenter" class="btn btn-light border" title="Pusatkan peta" aria-label="Pusatkan peta"><svg class="ic"><use href="#i-locate"/></svg></button>
-          <button type="button" id="fCopy" class="btn btn-light border" title="Salin koordinat" aria-label="Salin koordinat"><svg class="ic"><use href="#i-copy"/></svg></button>
-          <a id="fGm" class="btn btn-light border" target="_blank" rel="noopener" title="Buka di Google Maps" aria-label="Buka di Google Maps"><svg class="ic"><use href="#i-external"/></svg></a>
-        </div>
-
-        <div class="map-empty" id="empty">
-          <div class="msg"><svg class="ic ic-lg text-primary"><use href="#i-locate"/></svg><span id="emptyT">Menunggu sinyal perangkat…</span></div>
-        </div>
-      </section>
+  <aside class="side" id="drawer" aria-label="Menu fitur">
+    <div class="sd-head">
+      <span class="logo"><svg class="ic"><use href="#i-logo"/></svg></span>
+      <div class="bn"><b>LoelzSec</b><small>Controller</small></div>
+      <button type="button" id="drClose" class="icon-btn" aria-label="Tutup menu"><svg class="ic"><use href="#i-close"/></svg></button>
     </div>
 
-    <div class="col-lg-4 col-xl-3">
-      <div class="side-col d-flex flex-column gap-3">
+    <nav class="nav" aria-label="Fitur">
+      <div class="nav-cap">Pelacakan</div>
+      <a class="nl" href="#/lacak" data-p="lacak"><span class="ib"><svg class="ic"><use href="#i-locate"/></svg></span><span class="tt"><b>Lacak</b><small>Peta &amp; lokasi HP</small></span></a>
 
-        <section class="card">
-          <div class="card-header d-flex align-items-center gap-2"><svg class="ic text-secondary"><use href="#i-pulse"/></svg>Telemetri</div>
-          <div class="card-body">
-            <div id="locWarn" class="alert alert-warning d-flex gap-2 py-2 px-3 small d-none" role="alert">
-              <svg class="ic mt-1"><use href="#i-warn"/></svg><div id="locWarnT"></div>
-            </div>
-            <div class="d-flex align-items-center gap-3 mb-2">
-              <svg class="ic ic-lg text-secondary"><use href="#i-battery"/></svg>
-              <div class="progress flex-grow-1" id="batWrap" role="progressbar" aria-label="Baterai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="progress-bar bg-success" id="batBar" style="width:0%"></div>
-              </div>
-              <span id="sBat" class="bat-pct">--</span>
-              <span id="chg" class="badge text-bg-light border d-none"><svg class="ic"><use href="#i-bolt"/></svg> Mengisi</span>
-            </div>
-            <dl class="kv">
-              <div class="row-i"><dt>Status</dt><dd><span id="sOn" class="badge text-bg-secondary">Offline</span></dd></div>
-              <div class="row-i"><dt>Akurasi</dt><dd id="sAcc">--</dd></div>
-              <div class="row-i"><dt>Sumber lokasi</dt><dd id="sSrc">--</dd></div>
-              <div class="row-i"><dt>GPS HP</dt><dd><span id="sGps" class="badge text-bg-secondary">--</span></dd></div>
-              <div class="row-i"><dt>Jaringan</dt><dd><svg class="ic text-secondary" id="sNetIc"><use href="#i-globe"/></svg> <span id="sNet">--</span></dd></div>
-              <div class="row-i"><dt>Umur fix</dt><dd id="sFix">--</dd></div>
-              <div class="row-i"><dt>IP publik</dt><dd class="mono" id="sIp" title="Ketuk untuk menyalin">--</dd></div>
-              <div class="row-i"><dt>Lokasi IP</dt><dd id="sIpGeo">--</dd></div>
-              <div class="row-i"><dt>Pembaruan</dt><dd id="sTs">--</dd></div>
-            </dl>
-            <div class="form-text mt-2">Lokasi IP hanya perkiraan tingkat kota (titik biru di peta).</div>
-          </div>
-        </section>
+      <div class="nav-cap">Fitur</div>
+      <a class="nl" href="#/alarm" data-p="alarm"><span class="ib"><svg class="ic"><use href="#i-bell"/></svg></span><span class="tt"><b>Alarm</b><small>Bunyikan &amp; hentikan</small></span></a>
+      <a class="nl" href="#/senter" data-p="senter"><span class="ib"><svg class="ic"><use href="#i-torch"/></svg></span><span class="tt"><b>Senter</b><small>Nyalakan dari jauh</small></span><i class="dot hid" id="nTorch"></i></a>
+      <a class="nl" href="#/getar" data-p="getar"><span class="ib"><svg class="ic"><use href="#i-vibrate"/></svg></span><span class="tt"><b>Getar</b><small>Getarkan 10 detik</small></span></a>
+      <a class="nl" href="#/kunci" data-p="kunci"><span class="ib"><svg class="ic"><use href="#i-lock"/></svg></span><span class="tt"><b>Kunci &amp; Pesan</b><small>Kunci layar + pesan</small></span></a>
+      <a class="nl" href="#/suara" data-p="suara"><span class="ib"><svg class="ic"><use href="#i-speaker"/></svg></span><span class="tt"><b>Suara</b><small>Volume &amp; nada alarm</small></span></a>
 
-        <section class="card">
-          <div class="card-header d-flex align-items-center gap-2"><svg class="ic text-secondary"><use href="#i-command"/></svg>Perintah</div>
-          <div class="card-body">
-            <div class="cmd-grid">
-              <button type="button" id="bLoc" class="btn btn-primary"><svg class="ic"><use href="#i-locate"/></svg><span>Lacak</span></button>
-              <button type="button" id="bRing" class="btn btn-outline-secondary"><svg class="ic"><use href="#i-bell"/></svg><span>Bunyikan</span></button>
-              <button type="button" id="bStop" class="btn btn-outline-secondary"><svg class="ic"><use href="#i-stop"/></svg><span>Hentikan</span></button>
-              <button type="button" id="bLock" class="btn btn-outline-danger"><svg class="ic"><use href="#i-lock"/></svg><span>Kunci</span></button>
-              <button type="button" id="bTorch" class="btn btn-outline-secondary"><svg class="ic"><use href="#i-torch"/></svg><span id="tTx">Senter</span></button>
-              <button type="button" id="bVib" class="btn btn-outline-secondary"><svg class="ic"><use href="#i-vibrate"/></svg><span>Getar</span></button>
-            </div>
-            <div class="form-text mb-3">Bunyikan: alarm keras 5 menit. Senter mati sendiri setelah 10 menit. Getar 10 detik. Hentikan mematikan alarm dan getar.</div>
-            <div class="form-floating">
-              <input id="msg" class="form-control" placeholder="Pesan layar kunci" autocomplete="off">
-              <label for="msg">Pesan layar kunci</label>
-            </div>
-          </div>
-        </section>
+      <div class="nav-cap">Sistem</div>
+      <a class="nl" href="#/info" data-p="info"><span class="ib"><svg class="ic"><use href="#i-info"/></svg></span><span class="tt"><b>Info</b><small>Detail perangkat &amp; IP</small></span></a>
+      <a class="nl" href="#/log" data-p="log"><span class="ib"><svg class="ic"><use href="#i-log"/></svg></span><span class="tt"><b>Log</b><small>Riwayat aktivitas</small></span></a>
+    </nav>
 
-        <section class="card">
-          <div class="card-header d-flex align-items-center gap-2"><svg class="ic text-secondary"><use href="#i-music"/></svg>Suara alarm kustom</div>
-          <div class="card-body">
-            <input type="file" id="sndFile" class="form-control form-control-sm mb-2" accept="audio/*" aria-label="Pilih file audio">
-            <div class="d-flex gap-2">
-              <button type="button" id="sndSend" class="btn btn-primary btn-sm flex-fill d-inline-flex align-items-center justify-content-center gap-2" disabled><svg class="ic"><use href="#i-send"/></svg>Kirim ke HP</button>
-              <button type="button" id="sndReset" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2"><svg class="ic"><use href="#i-undo"/></svg>Bawaan</button>
-            </div>
-            <div class="small mt-2" id="sndDev">Suara HP: --</div>
-            <div class="small text-body-secondary" id="sndSt"></div>
-            <div class="form-text">Maks 200 KB (sekitar 15 detik MP3). Dipakai oleh tombol Bunyikan.</div>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-header d-flex align-items-center gap-2"><svg class="ic text-secondary"><use href="#i-list"/></svg>Log
-            <button type="button" id="clr" class="btn btn-sm btn-link text-secondary ms-auto p-0" aria-label="Bersihkan log" title="Bersihkan log"><svg class="ic"><use href="#i-trash"/></svg></button>
-          </div>
-          <div class="card-body"><div id="log" class="log"></div></div>
-        </section>
-
+    <div class="sd-foot">
+      <div class="dev">
+        <span class="ib"><svg class="ic"><use href="#i-phone"/></svg></span>
+        <span class="tt"><b>Perangkat</b><small id="nOn">Offline</small></span>
+        <span class="bt" id="nBat">--</span>
       </div>
     </div>
-  </div>
-</main>
+  </aside>
+  <div class="scrim" id="scrim"></div>
 
-<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+  <div class="main">
+    <header class="top">
+      <button type="button" id="menuBtn" class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      <div class="pt"><b id="pgT">Lacak</b><small id="pgS">Peta &amp; lokasi HP</small></div>
+      <span id="conn" class="pill"><span id="connT">Terputus</span></span>
+    </header>
+
+    <div class="content">
+
+      <!-- LACAK -->
+      <section class="page map-pg" id="pg-lacak">
+        <div class="stats">
+          <article class="st">
+            <div class="st-h"><svg class="ic"><use href="#i-battery"/></svg>Baterai</div>
+            <div class="st-v"><span id="sBat">--</span><span id="chg" class="chip ok hid"><svg class="ic"><use href="#i-bolt"/></svg>Mengisi</span></div>
+            <div class="bar" id="batWrap" role="progressbar" aria-label="Baterai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="batBar"></i></div>
+          </article>
+          <article class="st">
+            <div class="st-h"><svg class="ic"><use href="#i-pulse"/></svg>Status</div>
+            <div class="st-v"><span id="sOn" class="chip">Offline</span></div>
+            <div class="st-s">Umur fix <b id="sFix">--</b></div>
+          </article>
+          <article class="st">
+            <div class="st-h"><svg class="ic"><use href="#i-locate"/></svg>Akurasi</div>
+            <div class="st-v"><span id="sAcc">--</span></div>
+            <div class="st-s">Sumber <b id="sSrc">--</b></div>
+          </article>
+          <article class="st">
+            <div class="st-h"><svg class="ic"><use href="#i-wifi"/></svg>Jaringan</div>
+            <div class="st-v"><svg class="ic" id="sNetIc"><use href="#i-globe"/></svg><span id="sNet">--</span></div>
+            <div class="st-s">GPS HP <span id="sGps" class="chip">--</span></div>
+          </article>
+        </div>
+
+        <div id="locWarn" class="alert hid" role="alert"><svg class="ic"><use href="#i-warn"/></svg><div id="locWarnT"></div></div>
+
+        <div class="mapwrap" aria-label="Peta lokasi">
+          <div id="map"></div>
+          <div class="ov tl">
+            <div class="hud"><svg class="ic"><use href="#i-pin"/></svg><span id="coord">--, --</span></div>
+            <div class="seg" role="radiogroup" aria-label="Jenis peta">
+              <input type="radio" name="lyr" id="lyrMap" value="map"><label for="lyrMap">Peta</label>
+              <input type="radio" name="lyr" id="lyrSat" value="sat" checked><label for="lyrSat">Satelit</label>
+            </div>
+          </div>
+          <div class="ov tr">
+            <button type="button" id="bLoc" class="fab" title="Minta lokasi terbaru" aria-label="Minta lokasi terbaru"><svg class="ic"><use href="#i-reset"/></svg></button>
+            <button type="button" id="fCenter" class="fab" title="Pusatkan peta" aria-label="Pusatkan peta"><svg class="ic"><use href="#i-locate"/></svg></button>
+            <button type="button" id="fCopy" class="fab" title="Salin koordinat" aria-label="Salin koordinat"><svg class="ic"><use href="#i-copy"/></svg></button>
+            <a id="fGm" class="fab" target="_blank" rel="noopener" title="Buka di Google Maps" aria-label="Buka di Google Maps"><svg class="ic"><use href="#i-external"/></svg></a>
+          </div>
+          <div class="empty" id="empty">
+            <div class="msg"><svg class="ic"><use href="#i-locate"/></svg><span id="emptyT">Menunggu sinyal perangkat…</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALARM -->
+      <section class="page" id="pg-alarm">
+        <div class="wrap">
+          <div class="hero bad"><span class="big"><svg class="ic"><use href="#i-bell"/></svg></span><h1>Alarm</h1><p>Bunyikan alarm keras selama 5 menit supaya HP mudah ditemukan, walau mode senyap.</p></div>
+          <div class="stack">
+            <button type="button" id="bRing" class="btn bad"><svg class="ic"><use href="#i-bell"/></svg>Bunyikan alarm</button>
+            <button type="button" id="bStop" class="btn"><svg class="ic"><use href="#i-stop"/></svg>Hentikan alarm &amp; getar</button>
+          </div>
+          <p class="last" id="lastAlarm"></p>
+          <p class="hint">Atur volume dan nada di halaman Suara.</p>
+        </div>
+      </section>
+
+      <!-- SENTER -->
+      <section class="page" id="pg-senter">
+        <div class="wrap">
+          <div class="hero warn"><span class="big"><svg class="ic"><use href="#i-torch"/></svg></span><h1>Senter</h1><p>Nyalakan lampu blitz HP dari jauh. Mati sendiri setelah 10 menit.</p></div>
+          <button type="button" id="bTorch" class="tgl" role="switch" aria-checked="false">
+            <span class="tt"><b id="tTx">Senter mati</b><small id="tSub">Ketuk untuk menyalakan</small></span>
+            <span class="sw"></span>
+          </button>
+          <p class="last" id="lastTorch"></p>
+        </div>
+      </section>
+
+      <!-- GETAR -->
+      <section class="page" id="pg-getar">
+        <div class="wrap">
+          <div class="hero"><span class="big"><svg class="ic"><use href="#i-vibrate"/></svg></span><h1>Getar</h1><p>Getarkan HP selama 10 detik. Berguna kalau HP tertimbun atau disenyapkan.</p></div>
+          <div class="stack">
+            <button type="button" id="bVib" class="btn pri"><svg class="ic"><use href="#i-vibrate"/></svg>Getarkan 10 detik</button>
+            <button type="button" id="bVibStop" class="btn"><svg class="ic"><use href="#i-stop"/></svg>Hentikan getar</button>
+          </div>
+          <p class="last" id="lastVib"></p>
+        </div>
+      </section>
+
+      <!-- KUNCI -->
+      <section class="page" id="pg-kunci">
+        <div class="wrap">
+          <div class="hero bad"><span class="big"><svg class="ic"><use href="#i-lock"/></svg></span><h1>Kunci &amp; Pesan</h1><p>Kunci layar HP dan tampilkan pesan untuk siapa pun yang menemukannya.</p></div>
+          <div class="card">
+            <label class="lab" for="msg">Pesan yang tampil di layar kunci</label>
+            <div class="composer">
+              <textarea id="msg" rows="3" placeholder="HP ini hilang. Mohon kembalikan." autocomplete="off"></textarea>
+              <button type="button" id="bLock" class="lockbtn" aria-label="Kirim pesan dan kunci HP"><svg class="ic"><use href="#i-lock"/></svg><span id="lockTx">Kunci</span></button>
+            </div>
+            <div class="qc" id="qc">
+              <button type="button" data-m="HP ini hilang. Mohon kembalikan.">HP hilang</button>
+              <button type="button" data-m="Tolong hubungi pemilik HP ini.">Hubungi pemilik</button>
+              <button type="button" data-m="Ada imbalan jika HP ini dikembalikan.">Ada imbalan</button>
+            </div>
+          </div>
+          <p class="last" id="lastLock"></p>
+          <p class="hint">Tombol kunci sekaligus tombol kirim. Ketuk dua kali agar tidak terkirim tidak sengaja. Kunci butuh admin perangkat aktif di app (tombol 3). Enter juga mengirim.</p>
+        </div>
+      </section>
+
+      <!-- SUARA -->
+      <section class="page" id="pg-suara">
+        <div class="wrap">
+          <div class="hero"><span class="big"><svg class="ic"><use href="#i-speaker"/></svg></span><h1>Suara</h1><p>Atur volume alarm dan ganti nada alarm dengan file audio sendiri.</p></div>
+          <div class="card">
+            <div class="volrow"><label for="vol">Volume alarm HP</label><span id="volT" class="v">--</span></div>
+            <input type="range" id="vol" min="10" max="100" step="5" value="100">
+          </div>
+          <div class="card">
+            <label class="lab" for="sndFile">Nada alarm kustom</label>
+            <label class="drop" for="sndFile"><svg class="ic"><use href="#i-music"/></svg><span>Pilih file audio untuk alarm</span></label>
+            <input type="file" id="sndFile" class="vh" accept="audio/*">
+            <div class="two">
+              <button type="button" id="sndSend" class="btn pri sm" disabled><svg class="ic"><use href="#i-send"/></svg>Kirim ke HP</button>
+              <button type="button" id="sndReset" class="btn sm"><svg class="ic"><use href="#i-reset"/></svg>Bawaan</button>
+            </div>
+            <div class="snd-s"><div id="sndDev">Suara HP: --</div><div id="sndSt"></div></div>
+          </div>
+          <p class="hint">Maks 200 KB (sekitar 15 detik MP3). Dipakai oleh fitur Alarm.</p>
+        </div>
+      </section>
+
+      <!-- INFO -->
+      <section class="page" id="pg-info">
+        <div class="wrap">
+          <div class="hero"><span class="big"><svg class="ic"><use href="#i-info"/></svg></span><h1>Info perangkat</h1><p>Detail terakhir yang dikirim HP.</p></div>
+          <div class="card">
+            <dl class="kv">
+              <div><dt>IP publik</dt><dd class="mono" id="sIp" title="Ketuk untuk menyalin">--</dd></div>
+              <div><dt>Lokasi IP</dt><dd id="sIpGeo">--</dd></div>
+              <div><dt>Pembaruan</dt><dd id="sTs">--</dd></div>
+              <div><dt>Perangkat</dt><dd id="sUa">--</dd></div>
+            </dl>
+          </div>
+          <p class="hint">Lokasi IP hanya perkiraan tingkat kota (titik biru di peta).</p>
+        </div>
+      </section>
+
+      <!-- LOG -->
+      <section class="page" id="pg-log">
+        <div class="wrap">
+          <div class="hero"><span class="big"><svg class="ic"><use href="#i-log"/></svg></span><h1>Log</h1><p>Riwayat koneksi, perintah, dan data dari HP.</p></div>
+          <div class="card">
+            <div class="lh"><span>80 entri terakhir</span><button type="button" id="clr" class="icon-btn" aria-label="Bersihkan log" title="Bersihkan log"><svg class="ic"><use href="#i-trash"/></svg></button></div>
+            <div id="log" class="log"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.3.4/mqtt.min.js"></script>
 <script>window.mqtt||document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"><\/script>')</script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
 
-/* saluran bawaan: sama dengan KEY di app Android */
+/* saluran bawaan: sha256(KEY di app Android), 24 karakter pertama */
 var BASE='findhub-lz/9029716f59d716fa95bc17e9';
+var DEF_MSG='HP ini hilang. Mohon kembalikan.';
 
 var client,map,marker,circle,tiles,seen=0,first=true,lastLL=null;
 var ipShown='',ipCache={},ipLL=null,ipMk=null,ipCr=null,fixBase=null;
 var pendingSnd=null,sndTimer=null,torchOn=false;
 var SND_MAX=200*1024,sndData=null,sndName='';
+var volHold=0,volTimer=null,lockTm=null;
 
 /* ---------- log dan notifikasi ---------- */
 function log(m,c){
   var l=$('#log'),d=document.createElement('div'),t=document.createElement('time'),s=document.createElement('span');
   d.className='ln'+(c?' ln-'+c:'');
   t.textContent=new Date().toLocaleTimeString('id-ID');s.textContent=m;
-  d.appendChild(t);d.appendChild(s);l.appendChild(d);
-  while(l.children.length>80)l.removeChild(l.firstChild);
-  l.scrollTop=l.scrollHeight;
+  d.appendChild(t);d.appendChild(s);l.insertBefore(d,l.firstChild);
+  while(l.children.length>80)l.removeChild(l.lastChild);
 }
 function toast(msg,kind){
-  if(typeof bootstrap==='undefined')return;
-  var el=document.createElement('div'),bad=kind==='danger';
-  el.className='toast align-items-center'+(bad?' text-bg-danger border-0':'');
-  el.setAttribute('role',bad?'alert':'status');
-  el.innerHTML='<div class="d-flex"><div class="toast-body"></div><button type="button" class="btn-close'+(bad?' btn-close-white':'')+' me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>';
-  el.querySelector('.toast-body').textContent=msg;
-  $('#toasts').appendChild(el);
-  el.addEventListener('hidden.bs.toast',function(){el.remove()});
-  new bootstrap.Toast(el,{delay:2600}).show();
+  var box=$('#toasts'),el=document.createElement('div');
+  el.className='toast'+(kind==='danger'?' bad':'');
+  el.setAttribute('role',kind==='danger'?'alert':'status');
+  el.textContent=msg;box.appendChild(el);
+  while(box.children.length>3)box.removeChild(box.firstChild);
+  setTimeout(function(){el.classList.add('out');setTimeout(function(){el.remove()},260)},2600);
 }
 function note(msg,kind){log(msg,kind==='danger'?'er':'wn');toast(msg,kind)}
+function sent(id,txt){
+  var el=$(id);if(!el)return;
+  el.textContent='';
+  var b=document.createElement('b');b.textContent=txt;
+  el.appendChild(b);
+  el.appendChild(document.createTextNode(' \u00b7 '+new Date().toLocaleTimeString('id-ID')));
+}
 $('#clr').onclick=function(){$('#log').textContent=''};
 
 function setConn(s,t){
-  var k={on:'success',wait:'warning',err:'danger',off:'secondary'}[s]||'secondary';
-  $('#conn').className='badge rounded-pill conn text-bg-'+k;
+  $('#conn').className='pill '+s;
   $('#connT').textContent=t;
 }
-function setBadge(el,kind,txt){el.className='badge text-bg-'+kind;el.textContent=txt}
+function setChip(el,kind,txt){el.className='chip '+kind;el.textContent=txt}
 function icon(id,name){$(id+' use').setAttribute('href','#i-'+name)}
+
+/* ---------- menu samping dan halaman ---------- */
+var app=$('#app'),burger=$('#menuBtn'),mq=window.matchMedia('(min-width:1024px)');
+var PAGES={
+  lacak:['Lacak','Peta & lokasi HP'],
+  alarm:['Alarm','Bunyikan & hentikan'],
+  senter:['Senter','Nyalakan dari jauh'],
+  getar:['Getar','Getarkan 10 detik'],
+  kunci:['Kunci & Pesan','Kunci layar + pesan'],
+  suara:['Suara','Volume & nada alarm'],
+  info:['Info','Detail perangkat & IP'],
+  log:['Log','Riwayat aktivitas']
+};
+var navs=[].slice.call(document.querySelectorAll('.nl'));
+var pages=[].slice.call(document.querySelectorAll('.page'));
+
+function setDrawer(o){
+  if(mq.matches)o=false;
+  app.classList.toggle('open',o);
+  burger.setAttribute('aria-expanded',o?'true':'false');
+}
+burger.onclick=function(){setDrawer(!app.classList.contains('open'))};
+$('#scrim').onclick=function(){setDrawer(false)};
+$('#drClose').onclick=function(){setDrawer(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false)});
+function onMq(){app.classList.remove('open');burger.setAttribute('aria-expanded','false');if(map)map.invalidateSize()}
+if(mq.addEventListener)mq.addEventListener('change',onMq);else mq.addListener(onMq);
+
+function go(p){
+  if(!PAGES[p])p='lacak';
+  pages.forEach(function(el){el.classList.toggle('on',el.id==='pg-'+p)});
+  navs.forEach(function(a){
+    if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  $('#pgT').textContent=PAGES[p][0];$('#pgS').textContent=PAGES[p][1];
+  document.title=PAGES[p][0]+' \u00b7 LoelzSec Controller';
+  var pg=$('#pg-'+p);if(pg)pg.scrollTop=0;
+  setDrawer(false);
+  if(p==='lacak'&&map){
+    setTimeout(function(){map.invalidateSize();if(lastLL&&pendingCenter){map.setView(lastLL,16);pendingCenter=false}},60);
+  }
+}
+var pendingCenter=false;
+function route(){go((location.hash||'').replace(/^#\/?/,''))}
+window.addEventListener('hashchange',route);
 
 /* ---------- peta ---------- */
 function initMap(){
@@ -312,10 +612,10 @@ function initMap(){
   L.control.zoom({position:'bottomright'}).addTo(map);
   L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
   tiles={
-    map:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}),
+    map:L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}),
     sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'})
   };
-  tiles.map.addTo(map);
+  tiles.sat.addTo(map);
   Array.prototype.forEach.call(document.querySelectorAll('input[name=lyr]'),function(r){
     r.onchange=function(){
       if(!r.checked)return;
@@ -329,15 +629,16 @@ function initMap(){
 }
 function pinIcon(){
   return L.divIcon({className:'',iconSize:[32,34],iconAnchor:[16,32],
-    html:'<svg class="pin" viewBox="0 0 32 34" width="32" height="34"><path d="M16 1.5C9.1 1.5 3.5 7 3.5 13.8c0 8.2 9.2 16 11.8 18.2a1.2 1.2 0 0 0 1.4 0c2.6-2.2 11.8-10 11.8-18.2C28.5 7 22.9 1.5 16 1.5z" fill="#d4481c" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="13.5" r="4.6" fill="#fff"/></svg>'});
+    html:'<div class="pinw"><span class="halo"></span><svg viewBox="0 0 32 34" width="32" height="34"><path d="M16 1.5C9.1 1.5 3.5 7 3.5 13.8c0 8.2 9.2 16 11.8 18.2a1.2 1.2 0 0 0 1.4 0c2.6-2.2 11.8-10 11.8-18.2C28.5 7 22.9 1.5 16 1.5z" fill="#2f7bff" stroke="#fff" stroke-width="1.6"/><circle cx="16" cy="13.5" r="4.6" fill="#fff"/></svg></div>'});
 }
-function accCol(a){return a>0&&a<=30?'#26a269':a<=100?'#e5a50a':'#c01c28'}
-function accCls(a){return a>0&&a<=30?'text-success':a<=100?'text-warning-emphasis':'text-danger'}
+function accCol(a){return a>0&&a<=30?'#2dd4a0':a<=100?'#ffb340':'#ff5a6a'}
+function accCls(a){return !a?'':a<=30?'lv-ok':a<=100?'lv-wn':'lv-bd'}
 function emptyShow(show,slim){
   var e=$('#empty');
   e.classList.toggle('gone',!show);
   if(slim!=null)e.classList.toggle('slim',slim);
 }
+function mapVisible(){return $('#pg-lacak').classList.contains('on')}
 
 /* ---------- koneksi MQTT ---------- */
 function connect(){
@@ -350,9 +651,9 @@ function connect(){
     send({t:'cmd',c:'locate'});
   });
   client.on('reconnect',function(){setConn('wait','Menyambung ulang')});
-  client.on('close',function(){setConn('off','Terputus')});
+  client.on('close',function(){setConn('','Terputus')});
   client.on('error',function(){setConn('err','Error');log('Koneksi bermasalah','er')});
-  client.on('message',function(t,m){try{onMsg(JSON.parse(m.toString()))}catch(e){}});
+  client.on('message',function(t,m,p){try{onMsg(JSON.parse(m.toString()),p&&p.retain)}catch(e){}});
 }
 function send(o){
   if(!client||!client.connected){note('Belum terhubung ke saluran','danger');return false}
@@ -360,9 +661,9 @@ function send(o){
   client.publish(BASE+'/c',JSON.stringify(o));
   return true;
 }
-function onMsg(d){
+function onMsg(d,ret){
   if(!d||d.from!=='device')return;
-  if(d.t==='status')status(d);
+  if(d.t==='status')status(d,ret);
 }
 
 /* ---------- status dari HP ---------- */
@@ -384,17 +685,21 @@ function ageTxt(){
   var s=Math.max(0,fixBase.age+(Date.now()-fixBase.at)/1000);
   return s<60?Math.round(s)+' dtk':s<3600?Math.round(s/60)+' mnt':Math.round(s/3600)+' jam';
 }
-function status(d){
-  seen=Date.now();
+function status(d,ret){
+  /* pesan retained dari broker = status lama, jangan dianggap online */
+  seen=ret?Math.min(d.ts||0,Date.now()):Date.now();
   if(d.lat!=null){
     var ll=[d.lat,d.lng],col=accCol(d.acc||0);lastLL=ll;
     if(!marker){
       marker=L.marker(ll,{icon:pinIcon()}).addTo(map);
-      circle=L.circle(ll,{radius:d.acc||30,color:col,weight:1.5,fillColor:col,fillOpacity:.12}).addTo(map);
+      circle=L.circle(ll,{radius:d.acc||30,color:col,weight:1.5,fillColor:col,fillOpacity:.14}).addTo(map);
     }else{
       marker.setLatLng(ll);circle.setLatLng(ll);circle.setRadius(d.acc||30);circle.setStyle({color:col,fillColor:col});
     }
-    if(first){map.setView(ll,16);first=false}
+    if(first){
+      first=false;
+      if(mapVisible()){map.invalidateSize();map.setView(ll,16)}else pendingCenter=true;
+    }
     emptyShow(false);
     $('#coord').textContent=d.lat.toFixed(5)+', '+d.lng.toFixed(5);
     var a=$('#sAcc');a.textContent=d.acc?'\u00b1'+Math.round(d.acc)+' m':'--';a.className=accCls(d.acc||0);
@@ -403,10 +708,10 @@ function status(d){
     if(d.lt)fixBase={age:Math.max(0,(d.ts-d.lt)/1000),at:Date.now()};
   }else{
     $('#emptyT').textContent=locMsg(d)||'Menunggu lokasi dari HP…';
-    emptyShow(true);
+    emptyShow(true,false);
   }
-  var w=locMsg(d);$('#locWarnT').textContent=w;$('#locWarn').classList.toggle('d-none',!w);
-  if(d.gps==null)setBadge($('#sGps'),'secondary','--');else setBadge($('#sGps'),d.gps?'success':'warning',d.gps?'Aktif':'Mati');
+  var w=locMsg(d);$('#locWarnT').textContent=w;$('#locWarn').classList.toggle('hid',!w);
+  if(d.gps==null)setChip($('#sGps'),'','--');else setChip($('#sGps'),d.gps?'ok':'warn',d.gps?'Aktif':'Mati');
   var n=netInfo(d.net);icon('#sNetIc',n[0]);$('#sNet').textContent=n[1];
   if(d.ip)ipInfo(d.ip);
   setBat(d.bat,d.chg);
@@ -415,6 +720,8 @@ function status(d){
     $('#sndDev').textContent='Suara HP: '+(d.snd||'bawaan');
     if(pendingSnd&&d.snd===pendingSnd){clearTimeout(sndTimer);log('HP menyimpan suara "'+d.snd+'"','ok');$('#sndSt').textContent='Tersimpan di HP';pendingSnd=null}
   }
+  if(d.vol!=null&&Date.now()-volHold>3000){$('#vol').value=d.vol;paintVol()}
+  if(d.ua)uaInfo(d.ua);
   $('#sTs').textContent=new Date(d.ts).toLocaleString('id-ID');
   online();
   log('Data perangkat diterima','ok');
@@ -422,14 +729,17 @@ function status(d){
 function setBat(v,chg){
   var ok=v!=null&&v>=0,bar=$('#batBar');
   bar.style.width=(ok?v:0)+'%';
-  bar.className='progress-bar '+(!ok||v>30?'bg-success':v>15?'bg-warning':'bg-danger');
+  bar.className=!ok||v>30?'':v>15?'mid':'low';
   $('#batWrap').setAttribute('aria-valuenow',ok?v:0);
   $('#sBat').textContent=ok?v+'%':'--';
-  $('#chg').classList.toggle('d-none',!chg);
+  $('#nBat').textContent=ok?v+'%':'--';
+  $('#chg').classList.toggle('hid',!chg);
 }
 function online(){
   var on=seen>0&&Date.now()-seen<45000;
-  setBadge($('#sOn'),on?'success':'secondary',on?'Online':'Offline');
+  setChip($('#sOn'),on?'ok':'',on?'Online':'Offline');
+  $('#nOn').textContent=on?'Online':'Offline';
+  $('#nOn').style.color=on?'var(--ok)':'';
   $('#sFix').textContent=ageTxt();
 }
 setInterval(online,5000);
@@ -452,43 +762,87 @@ function showIpGeo(j){
   if(j.latitude==null||j.longitude==null)return;
   var ll=[j.latitude,j.longitude],firstIp=!ipLL;ipLL=ll;
   if(!ipMk){
-    ipMk=L.circleMarker(ll,{radius:6,color:'#fff',weight:2,fillColor:'#3584e4',fillOpacity:1}).addTo(map).bindTooltip('Perkiraan dari IP (kota)');
-    ipCr=L.circle(ll,{radius:5000,color:'#3584e4',weight:1,dashArray:'4 6',fillOpacity:.05}).addTo(map);
+    ipMk=L.circleMarker(ll,{radius:6,color:'#fff',weight:2,fillColor:'#5cc8ff',fillOpacity:1}).addTo(map).bindTooltip('Perkiraan dari IP (kota)');
+    ipCr=L.circle(ll,{radius:5000,color:'#5cc8ff',weight:1,dashArray:'4 6',fillOpacity:.05}).addTo(map);
   }else{ipMk.setLatLng(ll);ipCr.setLatLng(ll)}
   if(!lastLL){
-    if(firstIp)map.setView(ll,11);
+    if(firstIp&&mapVisible()){map.invalidateSize();map.setView(ll,11)}
     emptyShow(true,true);
   }
 }
 $('#sIp').onclick=function(){
   var t=$('#sIp').textContent;if(!t||t==='--')return;
-  try{navigator.clipboard.writeText(t).then(function(){note('IP disalin')})}catch(e){note('Gagal menyalin','danger')}
+  try{navigator.clipboard.writeText(t).then(function(){note('IP disalin')},function(){note('Gagal menyalin','danger')})}catch(e){note('Gagal menyalin','danger')}
 };
 
 /* ---------- perintah ---------- */
-function cmdBtn(id,c,txt,extra){
-  $(id).onclick=function(){
-    var o={t:'cmd',c:c};if(extra)o.msg=extra();
-    if(send(o))note(txt);
-  };
+function cmdBtn(id,c,txt,last){
+  $(id).onclick=function(){if(send({t:'cmd',c:c})){note(txt);sent(last,'Terkirim')}};
 }
-cmdBtn('#bLoc','locate','Permintaan lokasi dikirim');
-$('#bLoc').addEventListener('click',function(){ipShown=''});
-cmdBtn('#bRing','ring','Perintah bunyikan dikirim');
-cmdBtn('#bStop','stop','Perintah hentikan dikirim');
-cmdBtn('#bVib','vibrate','Perintah getar 10 detik dikirim');
-cmdBtn('#bLock','lock','Perintah kunci dikirim',function(){return $('#msg').value.trim()||'HP ini hilang. Mohon kembalikan.'});
+cmdBtn('#bRing','ring','Perintah bunyikan dikirim','#lastAlarm');
+cmdBtn('#bStop','stop','Perintah hentikan dikirim','#lastAlarm');
+cmdBtn('#bVib','vibrate','Perintah getar 10 detik dikirim','#lastVib');
+cmdBtn('#bVibStop','stop','Perintah hentikan getar dikirim','#lastVib');
+$('#bLoc').onclick=function(){
+  ipShown='';
+  if(send({t:'cmd',c:'locate'}))note('Permintaan lokasi dikirim');
+};
 
 function torchUI(v){
-  torchOn=!!v;var b=$('#bTorch');
-  b.classList.toggle('btn-warning',torchOn);
-  b.classList.toggle('btn-outline-secondary',!torchOn);
-  $('#tTx').textContent=torchOn?'Senter menyala':'Senter';
+  torchOn=!!v;
+  var b=$('#bTorch');
+  b.classList.toggle('on',torchOn);
+  b.setAttribute('aria-checked',torchOn?'true':'false');
+  $('#tTx').textContent=torchOn?'Senter menyala':'Senter mati';
+  $('#tSub').textContent=torchOn?'Ketuk untuk mematikan':'Ketuk untuk menyalakan';
+  $('#nTorch').classList.toggle('hid',!torchOn);
 }
 $('#bTorch').onclick=function(){
   var n=!torchOn;
-  if(send({t:'cmd',c:'torch',on:n}))note(n?'Perintah nyalakan senter dikirim':'Perintah matikan senter dikirim');
+  if(send({t:'cmd',c:'torch',on:n})){note(n?'Perintah nyalakan senter dikirim':'Perintah matikan senter dikirim');sent('#lastTorch','Terkirim')}
 };
+
+/* ---------- kunci (tombol kirim di kolom pesan) ---------- */
+function disarm(){
+  clearTimeout(lockTm);
+  $('#bLock').classList.remove('armed');
+  $('#lockTx').textContent='Kunci';
+}
+function lockPress(){
+  var b=$('#bLock');
+  if(!b.classList.contains('armed')){
+    b.classList.add('armed');$('#lockTx').textContent='Ketuk lagi';
+    lockTm=setTimeout(disarm,3500);
+    toast('Ketuk sekali lagi untuk mengunci HP');
+    return;
+  }
+  disarm();
+  if(send({t:'cmd',c:'lock',msg:$('#msg').value.trim()||DEF_MSG})){note('Perintah kunci dikirim');sent('#lastLock','Kunci terkirim')}
+}
+$('#bLock').onclick=lockPress;
+$('#msg').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();lockPress()}
+});
+$('#qc').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  $('#msg').value=b.dataset.m;$('#msg').focus();
+});
+
+/* ---------- volume alarm dan info perangkat ---------- */
+function paintVol(){
+  var el=$('#vol'),v=+el.value;
+  el.style.setProperty('--v',((v-10)/90*100)+'%');
+  $('#volT').textContent=v+'%';
+}
+$('#vol').oninput=function(){
+  var v=+this.value;volHold=Date.now();paintVol();
+  clearTimeout(volTimer);
+  volTimer=setTimeout(function(){if(send({t:'cmd',c:'volume',level:v}))log('Volume alarm HP '+v+'%','wn')},500);
+};
+function uaInfo(ua){
+  var m=/Android ([\d.]+);\s*([^)]*?)\s*(?:Build\/|\)|$)/.exec(ua),el=$('#sUa');
+  el.textContent=m?m[2]+' \u00b7 Android '+m[1]:ua;el.title=ua;
+}
 
 /* ---------- aksi peta ---------- */
 $('#fCenter').onclick=function(){
@@ -496,7 +850,7 @@ $('#fCenter').onclick=function(){
 };
 $('#fCopy').onclick=function(){
   if(!lastLL){note('Belum ada lokasi','danger');return}
-  try{navigator.clipboard.writeText(lastLL[0]+', '+lastLL[1]).then(function(){note('Koordinat disalin')})}catch(e){note('Gagal menyalin','danger')}
+  try{navigator.clipboard.writeText(lastLL[0]+', '+lastLL[1]).then(function(){note('Koordinat disalin')},function(){note('Gagal menyalin','danger')})}catch(e){note('Gagal menyalin','danger')}
 };
 $('#fGm').addEventListener('click',function(e){if(!lastLL)e.preventDefault()});
 
@@ -513,7 +867,7 @@ $('#sndFile').onchange=function(){
   r.onload=function(){
     sndData=String(r.result).split(',')[1]||'';sndName=f.name;
     $('#sndSend').disabled=!sndData;
-    $('#sndSt').textContent=Math.round(f.size/1024)+' KB siap dikirim';
+    $('#sndSt').textContent=f.name+' \u00b7 '+Math.round(f.size/1024)+' KB siap dikirim';
   };
   r.onerror=function(){$('#sndSt').textContent='Gagal membaca file'};
   r.readAsDataURL(f);
@@ -521,7 +875,8 @@ $('#sndFile').onchange=function(){
 $('#sndSend').onclick=function(){
   if(!sndData)return;
   if(send({t:'cmd',c:'sound',name:sndName,data:sndData})){
-    pendingSnd=sndName;$('#sndSt').textContent='Dikirim, menunggu HP menyimpan…';
+    /* app menyimpan nama maksimal 60 karakter */
+    pendingSnd=sndName.slice(0,60);$('#sndSt').textContent='Dikirim, menunggu HP menyimpan…';
     log('Suara "'+sndName+'" dikirim, menunggu HP','wn');
     clearTimeout(sndTimer);
     sndTimer=setTimeout(function(){
@@ -535,120 +890,10 @@ $('#sndReset').onclick=function(){
 
 /* ---------- mulai ---------- */
 initMap();
+paintVol();
+route();
 log('LoelzSec Controller siap');
 connect();
-})();
-</script>
-<!-- TEMA ORBIT: tempel seluruh isi file ini tepat sebelum </body> -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;700&display=swap">
-<style>
-html[data-bs-theme=dark]{--ink:#07131f;--panel:#0d1e2e;--line:#21384d;--sig:#5ce1c6;--hot:#ff7a45;
-  --bs-body-bg:var(--ink);--bs-body-color:#e8f1f8;--bs-secondary-color:#91a9bd;--bs-border-color:var(--line);
-  --bs-border-color-translucent:var(--line);--bs-body-font-family:Sora,system-ui,sans-serif;--bs-body-font-size:.875rem}
-html,body{height:100%;overflow:hidden}
-body{display:flex;flex-direction:column;height:100dvh}
-.app-nav{background:var(--ink)!important;border-color:var(--line)!important;padding-top:env(safe-area-inset-top)}
-.app-main{flex:1;min-height:0;padding:0}
-.app-main>.row{margin:0;height:100%;display:grid;grid-template:minmax(0,1fr) auto/100%}
-.app-main>.row>div{width:auto;max-width:none;padding:0;margin:0;min-height:0}
-.map-card{height:100%!important;min-height:0!important;border:0;border-radius:0}
-.side-col{height:min(56dvh,520px);max-height:none!important;overflow:hidden;gap:.6rem!important;background:var(--panel);
-  padding:0 .75rem calc(.6rem + env(safe-area-inset-bottom))!important;border-top:1px solid var(--line);
-  border-radius:1.4rem 1.4rem 0 0;margin-top:-1.2rem;position:relative;z-index:5;transition:height .3s}
-.side-col.mini{height:11.5rem}
-.grab{border:0;background:none;padding:.6rem;flex:none}
-.grab::before{content:"";display:block;width:3rem;height:4px;border-radius:4px;background:#47657f;margin:auto}
-@media(min-width:992px){
-  .app-main>.row{grid-template:100%/minmax(0,1fr) 400px}
-  .side-col,.side-col.mini{height:100%;border-radius:0;margin:0;padding-top:.75rem!important}
-  .grab{display:none}}
-.side-col .cmd-grid{grid-template-columns:repeat(6,1fr);gap:.35rem;flex:none}
-.side-col .cmd-grid .btn{flex-direction:column;gap:.3rem;padding:.6rem 0;border-radius:1rem;font-size:.62rem;min-width:0;touch-action:manipulation}
-.side-col .cmd-grid .ic{width:1.4rem;height:1.4rem}
-.btn-outline-secondary{--bs-btn-bg:#142b40;--bs-btn-color:#e8f1f8;--bs-btn-border-color:var(--line);--bs-btn-hover-bg:#1d3b55;--bs-btn-hover-color:#fff;--bs-btn-active-bg:#24486a;--bs-btn-active-color:#fff}
-.btn-outline-danger{--bs-btn-bg:#2a1a22}
-.btn-primary{--bs-btn-bg:var(--hot);--bs-btn-border-color:var(--hot);--bs-btn-color:#1d0b03;--bs-btn-disabled-bg:var(--hot);--bs-btn-disabled-color:#1d0b03}
-#bLock{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(#dc3545,#dc3545) bottom/100% 0 no-repeat #2a1a22}
-#bLock.holding{background-size:100% 100%;transition:background-size 1.2s linear;color:#fff}
-.tabs{display:flex;gap:.25rem;background:var(--ink);padding:.25rem;border-radius:2rem;flex:none}
-.tabs button{flex:1;border:0;border-radius:2rem;background:none;color:#91a9bd;padding:.45rem}
-.tabs button[aria-pressed=true]{background:var(--sig);color:#05221c;font-weight:700}
-.side-col>.card{display:none;--bs-card-bg:transparent;border:0;box-shadow:none;min-height:0;flex:1;overflow-y:auto}
-.side-col>.card.show{display:block}
-.side-col .card-header{display:none}
-.side-col>.card:last-of-type .card-header{display:flex;background:none}
-.side-col .card-body{padding:.25rem}
-.log{max-height:none}
-.orbit{--p:0;width:9.5rem;aspect-ratio:1;margin:.5rem auto 1rem;border-radius:50%;position:relative;display:grid;place-content:center;justify-items:center;gap:.25rem;
-  background:radial-gradient(closest-side,var(--panel) 85%,transparent 86%),conic-gradient(var(--sig) calc(var(--p)*1%),#21384d 0)}
-.orbit::after{content:"";position:absolute;inset:-.55rem;border:1px dashed #47657f;border-radius:50%;pointer-events:none}
-.orbit .bat-pct{font-size:2rem;text-align:center}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.kv .row-i{display:block;border:1px solid var(--line);border-radius:.9rem;padding:.55rem .7rem;min-width:0}
-.kv dd{text-align:left}
-.kv .row-i:nth-child(n+7){grid-column:1/-1}
-.hud,.map-empty .msg,.ov .btn,.leaflet-bar a{background:rgba(7,19,31,.85)!important;color:#e8f1f8!important;border-color:var(--line)!important;backdrop-filter:blur(8px)}
-.btn-check:checked+.btn{background:var(--sig)!important;color:#05221c!important}
-.pin{animation:beat 2s infinite;border-radius:50%}
-@keyframes beat{0%{filter:drop-shadow(0 0 0 var(--sig))}60%{filter:drop-shadow(0 0 12px var(--sig))}100%{filter:drop-shadow(0 0 0 transparent)}}
-.scan::after{content:"";position:absolute;z-index:1;left:50%;top:50%;width:150vmax;aspect-ratio:1;pointer-events:none;border-radius:50%;
-  background:conic-gradient(rgba(92,225,198,.4),transparent 70deg);translate:-50% -50%;animation:sweep 2s linear infinite}
-@keyframes sweep{to{rotate:360deg}}
-.toast-container{top:4rem;bottom:auto!important}
-:focus-visible{outline:2px solid var(--sig)!important;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-property:background-size!important}}
-</style>
-<script>
-(function(){
-function pasang(){
-var q=function(s){return document.querySelector(s)};
-if(!q('#lyrSat')){console.warn('Tema Orbit: tempel kode ini di dalam file dasbor LoelzSec, jangan dibuka sendiri.');return}
-document.documentElement.dataset.bsTheme='dark';
-q('#lyrSat').click(); /* satelit sebagai bawaan */
-
-var side=q('.side-col'),cards=[].slice.call(side.querySelectorAll(':scope>.card'));
-var grab=document.createElement('button');
-grab.className='grab';grab.type='button';grab.setAttribute('aria-label','Perbesar atau kecilkan panel');
-grab.onclick=function(){side.classList.toggle('mini')};
-var tabs=document.createElement('div');tabs.className='tabs';
-['Beranda','Pesan','Suara','Log'].forEach(function(n,i){
-  var b=document.createElement('button');b.type='button';b.textContent=n;
-  b.onclick=function(){
-    cards.forEach(function(c,j){c.classList.toggle('show',i===j);tabs.children[j].setAttribute('aria-pressed',i===j)});
-    side.classList.remove('mini');
-    if(i===3)q('#log').parentNode.parentNode.scrollTop=1e6;
-  };
-  tabs.appendChild(b);
-});
-side.prepend(grab,q('.cmd-grid'),tabs);
-tabs.children[0].click();
-
-/* cincin baterai */
-var bar=q('#batWrap'),row=bar.parentNode,orbit=document.createElement('div');
-orbit.className='orbit';orbit.append(q('#sBat'),q('#sOn'),q('#chg'));
-q('#sOn').closest('.kv').before(orbit);
-q('.kv .row-i').remove();
-function ring(){orbit.style.setProperty('--p',bar.getAttribute('aria-valuenow'))}
-new MutationObserver(ring).observe(bar,{attributes:true});ring();
-row.classList.replace('d-flex','d-none');
-
-/* sapuan radar saat melacak */
-var map=q('.map-card'),t;
-function stop(){clearTimeout(t);map.classList.remove('scan')}
-q('#bLoc').addEventListener('click',function(){stop();map.classList.add('scan');t=setTimeout(stop,8000)});
-new MutationObserver(stop).observe(q('#sTs'),{childList:true});
-
-/* tahan 1,2 detik untuk mengunci */
-var lock=q('#bLock'),h,send=lock.onclick;
-function off(){clearTimeout(h);lock.classList.remove('holding')}
-lock.querySelector('span').textContent='Tahan';
-lock.setAttribute('aria-label','Tahan untuk mengunci HP');
-lock.onpointerdown=function(e){if(e.button)return;lock.classList.add('holding');h=setTimeout(function(){off();send()},1200)};
-['pointerup','pointerleave','pointercancel'].forEach(function(n){lock.addEventListener(n,off)});
-lock.onclick=function(e){if(e.detail===0&&confirm('Kunci HP sekarang?'))send()};
-lock.oncontextmenu=function(e){e.preventDefault()};
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pasang);else pasang();
 })();
 </script>
 </body>
