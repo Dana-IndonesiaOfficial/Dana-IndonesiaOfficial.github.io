@@ -796,6 +796,10 @@ function online(){
   $('#nOn').textContent=on?'Online':'Offline';
   $('#nOn').style.color=on?'var(--ok)':'';
   $('#sFix').textContent=ageTxt();
+  if(!on&&seen>0){
+    $('#locWarnT').textContent='HP tidak mengirim data sejak '+new Date(seen).toLocaleString('id-ID')+'. Angka di layar adalah data lama.';
+    $('#locWarn').classList.remove('hid');
+  }
 }
 setInterval(online,5000);
 
