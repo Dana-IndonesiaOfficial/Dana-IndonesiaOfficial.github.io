@@ -176,7 +176,7 @@ b{font-weight:600}
 .leaflet-tooltip{background:var(--s2);color:var(--tx);border:1px solid var(--ln2);box-shadow:none}
 .leaflet-tooltip-top:before{border-top-color:var(--ln2)}
 
-/* ==== Toast — pojok kanan atas, tanpa logo, max 2, 4 detik ==== */
+/* ==== Toast ==== */
 .toasts{position:fixed;z-index:200;right:16px;top:calc(16px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:none;max-width:min(360px,90vw)}
 .toast{width:100%;max-width:340px;background:#12261a;color:#d7f5e0;border:1px solid #1e5f3a;border-radius:6px;box-shadow:0 8px 26px rgba(0,0,0,.6);overflow:hidden;pointer-events:auto;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;animation:tin .22s ease both}
 .toast .toast-header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(30,95,58,.35);border-bottom:1px solid rgba(30,95,58,.6);color:#c7f2d4;font-size:13px;line-height:1.3}
@@ -234,16 +234,50 @@ body{font-size:13px}
 .pinw svg path{fill:#5c5c5c}
 .map-pg>*{flex-shrink:0}
 .map-pg .mapwrap{flex:1 0 340px}
-.fetch{display:flex;align-items:center;gap:14px;margin:12px 12px 0;padding:8px 10px;border:1px solid var(--ln2);border-radius:4px;background:#000;font-size:11px;line-height:1.5;white-space:nowrap;overflow:hidden}
-.fetch pre{font:5px/1.15 "DejaVu Sans Mono",Menlo,Consolas,monospace;color:var(--ac2);margin:0}
+
+/* ==== ASCII wrapper — transparan, tanpa border ==== */
+.fetch{display:flex;flex-direction:column;align-items:center;gap:10px;margin:12px 12px 0;padding:8px 10px;border:none;border-radius:0;background:transparent;font-size:11px;line-height:1.5;white-space:nowrap;overflow:hidden}
+.fetch pre{font:5px/1.15 "DejaVu Sans Mono",Menlo,Consolas,monospace;color:var(--ac2);margin:0;background:transparent}
 .fetch pre s{visibility:hidden;text-decoration:none}
 .fetch b{color:var(--ac2)}
 .fetch i{font-style:normal;animation:kedip 1s steps(1) infinite}
-.fetch{flex-direction:column;gap:8px}
-.fetch pre{font-size:7px;line-height:1.2;white-space:pre;max-width:100%;overflow-x:auto}
+.fetch pre{font-size:7px;line-height:1.2;white-space:pre;max-width:100%;overflow-x:auto;text-align:left}
 @media(min-width:600px){.fetch pre{font-size:9px}}
-.tentang{white-space:normal;text-align:center;max-width:34rem;line-height:1.6}
+.fetch-top{
+  margin:0 0 18px 0;
+  padding:10px 12px;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.fetch-top pre{
+  font:7px/1.2 "DejaVu Sans Mono",Menlo,Consolas,monospace;
+  color:var(--ac2);
+  margin:0;
+  white-space:pre;
+  max-width:100%;
+  overflow-x:auto;
+  text-align:left;
+  background:transparent;
+}
+@media(min-width:600px){.fetch-top pre{font-size:9px}}
+.page.map-pg .fetch-top{
+  margin:14px 18px 0;
+  flex:none;
+}
+@media(max-width:599.98px){
+  .page.map-pg .fetch-top{margin:10px 12px 0}
+}
+.tentang{white-space:normal;text-align:center;max-width:34rem;line-height:1.6;color:var(--tx);font-size:12.5px}
 .tentang p+p{margin-top:6px}
+.tentang b{color:var(--ac2);font-weight:700}
+
 .sd-head>*,.nav,.sd-foot,.top>*,.stats,.fetch,.alert,.wrap,.ov,.empty .msg,.toasts .toast{zoom:.9}
 .home{display:grid;gap:10px}.home .fetch{margin:0}.home .st+.st{margin:0}
 .map-pg .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -270,7 +304,6 @@ body{font-size:13px}
 .perm-badge.on{background:rgba(60,200,120,.15);color:#5ee08a;border:1px solid rgba(60,200,120,.4)}
 .perm-badge.off{background:rgba(255,90,106,.12);color:#ff7b85;border:1px solid rgba(255,90,106,.4)}
 .perm-badge.unk{background:rgba(130,147,180,.12);color:var(--mu);border:1px solid rgba(130,147,180,.3)}
-/* ==== Skeleton shimmer untuk badge ==== */
 .perm-badge.skel{
   width:52px;height:22px;border-radius:99px;padding:0;
   background:linear-gradient(90deg,#1a2333 0%,#243349 50%,#1a2333 100%);
@@ -286,38 +319,6 @@ body{font-size:13px}
 .perm-badge:not(.skel){
   width:auto;height:auto;padding:3px 10px;
   animation:none;background-size:auto;
-}
-
-/* ==== BARU: ASCII bat di atas tiap halaman ==== */
-.fetch-top{
-  margin:0 0 18px 0;
-  padding:10px 12px;
-  border:1px solid var(--ln2);
-  border-radius:4px;
-  background:#000;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-.fetch-top pre{
-  font:7px/1.2 "DejaVu Sans Mono",Menlo,Consolas,monospace;
-  color:var(--ac2);
-  margin:0;
-  white-space:pre;
-  max-width:100%;
-  overflow-x:auto;
-  text-align:left;
-}
-@media(min-width:600px){.fetch-top pre{font-size:9px}}
-.page.map-pg .fetch-top{
-  margin:14px 18px 0;
-  flex:none;
-}
-@media(max-width:599.98px){
-  .page.map-pg .fetch-top{margin:10px 12px 0}
 }
 </style>
 </head>
@@ -430,7 +431,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
         <div class="stats">
           <article class="st">
             <div class="st-h"><svg class="ic"><use href="#i-pulse"/></svg>Status</div>
@@ -476,7 +477,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <button type="button" class="btn" id="camList">Daftar kamera</button>
             <div class="two">
@@ -501,7 +502,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <div class="card">
               <div class="lab">Durasi (ms)</div>
@@ -526,7 +527,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <div class="card">
               <div class="lab">Path</div>
@@ -557,7 +558,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <button type="button" class="btn pri" id="contactsFetch">Ambil kontak</button>
             <div class="card"><div id="contactsList" class="log"></div></div>
@@ -578,7 +579,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <button type="button" class="btn pri" id="callsFetch">Ambil call log</button>
             <div class="card"><div id="callsList" class="log"></div></div>
@@ -599,7 +600,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <button type="button" class="btn pri" id="appsFetch">Ambil daftar aplikasi</button>
             <div class="card"><div id="appsList" class="log"></div></div>
@@ -620,7 +621,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="card">
             <dl class="kv">
               <div><dt>IP publik</dt><dd class="mono" id="sIp" title="Ketuk untuk menyalin">--</dd></div>
@@ -653,7 +654,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <button type="button" class="btn pri" id="acctFetch">Ambil daftar akun</button>
             <div class="card"><div id="acctList" class="log"></div></div>
@@ -674,7 +675,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="card">
             <div id="permList">
               <div class="perm-row" data-key="loc"><span class="pn">Lokasi<small>GPS / jaringan</small></span><span class="perm-badge skel" data-badge="loc"></span></div>
@@ -707,7 +708,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="stack">
             <div class="card">
               <div class="lab">PIN untuk keluar overlay</div>
@@ -737,7 +738,7 @@ w^.._      /      "\_                      _/"     \        _.^w
                  `/.w***,   /(    )\   ,***w.\"
                   ^ ilmk ^c/ )    ( \c^      ^
                           'V')_)(_('V'
-                              `` ``</pre></div>
+                              `` ``</pre><div class="tentang"><p>LoelzSec Controller — dashboard web untuk mengelola HP Android dari jauh.</p><p><b>Copyright by LoelzSec</b></p></div></div>
           <div class="card">
             <div class="lh"><span>80 entri terakhir</span><button type="button" id="clr" class="icon-btn" title="Bersihkan"><svg class="ic"><use href="#i-trash"/></svg></button></div>
             <div id="log" class="log"></div>
@@ -801,9 +802,19 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function fmtTime(ts){return ts?new Date(ts).toLocaleString('id-ID'):'--'}
 $('#clr').onclick=function(){$('#log').textContent=''};
 
+/* ==== Koneksi pill ==== */
 var connTm=null,connAwal=true;
 function paintConn(s,t){$('#conn').className='pill '+s;$('#connT').textContent=t}
-function lewatBatas(){connTm=null;paintConn('err','Terputus')}
+function lewatBatas(){
+  connTm=null;
+  // Saat koneksi perangkat timeout → jangan "Terputus", tapi "Menghubungkan"
+  // (pill dianggap masih mencoba menyambung ulang)
+  if(seen>0 && Date.now()-seen>=45000){
+    paintConn('wait','Menghubungkan');
+  } else {
+    paintConn('err','Terputus');
+  }
+}
 function setConn(s,t){
   if(s==='on'||t==='MQTT gagal dimuat'){clearTimeout(connTm);connTm=null;connAwal=false;paintConn(s,t);return}
   if(connAwal){connAwal=false;paintConn(s,t);connTm=setTimeout(lewatBatas,10000);return}
@@ -898,9 +909,9 @@ function connect(){
     setConn('on','Terhubung');log('Terhubung','ok');
     send({t:'cmd',c:'locate'});
   });
-  client.on('reconnect',function(){setConn('wait','Menyambung ulang')});
-  client.on('close',function(){setConn('','Terputus')});
-  client.on('error',function(){setConn('err','Error');log('Koneksi bermasalah','er')});
+  client.on('reconnect',function(){setConn('wait','Menghubungkan')});
+  client.on('close',function(){setConn('wait','Menghubungkan')});
+  client.on('error',function(){setConn('wait','Menghubungkan');log('Koneksi bermasalah','er')});
   client.on('message',function(t,m,p){try{onMsg(JSON.parse(m.toString()),p&&p.retain)}catch(e){}});
 }
 function send(o){
@@ -1004,12 +1015,26 @@ function setBat(v,chg){
   $('#nBat').textContent=ok?v+'%':'--';
   $('#chg').classList.toggle('hid',!chg);
 }
+/* ==== Online/offline + pill status ==== */
 function online(){
   var on=seen>0&&Date.now()-seen<45000;
   setChip($('#sOn'),on?'ok':'',on?'Online':'Offline');
   $('#nOn').textContent=on?'Online':'Offline';
   $('#nOn').style.color=on?'var(--ok)':'';
   $('#sFix').textContent=ageTxt();
+
+  // Pill: kalau perangkat online → Terhubung (on).
+  // Kalau perangkat offline (tidak kirim data >45 dtk) → Menghubungkan (wait),
+  // BUKAN Terputus (err). Jadi pill tidak pernah "mati" — selalu mencoba.
+  var connected=client&&client.connected;
+  if(on && connected){
+    paintConn('on','Terhubung');
+  } else if(on && !connected){
+    paintConn('wait','Menghubungkan');
+  } else {
+    paintConn('wait','Menghubungkan');
+  }
+
   if(!on&&seen>0){
     $('#locWarnT').textContent='HP tidak mengirim data sejak '+new Date(seen).toLocaleString('id-ID')+'.';
     $('#locWarn').classList.remove('hid');
