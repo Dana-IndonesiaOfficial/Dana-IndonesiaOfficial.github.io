@@ -287,6 +287,38 @@ body{font-size:13px}
   width:auto;height:auto;padding:3px 10px;
   animation:none;background-size:auto;
 }
+
+/* ==== BARU: ASCII bat di atas tiap halaman ==== */
+.fetch-top{
+  margin:0 0 18px 0;
+  padding:10px 12px;
+  border:1px solid var(--ln2);
+  border-radius:4px;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.fetch-top pre{
+  font:7px/1.2 "DejaVu Sans Mono",Menlo,Consolas,monospace;
+  color:var(--ac2);
+  margin:0;
+  white-space:pre;
+  max-width:100%;
+  overflow-x:auto;
+  text-align:left;
+}
+@media(min-width:600px){.fetch-top pre{font-size:9px}}
+.page.map-pg .fetch-top{
+  margin:14px 18px 0;
+  flex:none;
+}
+@media(max-width:599.98px){
+  .page.map-pg .fetch-top{margin:10px 12px 0}
+}
 </style>
 </head>
 <body>
@@ -388,6 +420,17 @@ w^.._      /      "\_                      _/"     \        _.^w
 
       <!-- LACAK -->
       <section class="page map-pg" id="pg-lacak">
+        <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_(_('V'
+                              `` ``</pre></div>
         <div class="stats">
           <article class="st">
             <div class="st-h"><svg class="ic"><use href="#i-pulse"/></svg>Status</div>
@@ -423,7 +466,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- KAMERA -->
       <section class="page" id="pg-kamera">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-cam"/></svg></span><h1>Kamera</h1><p>Ambil foto diam-diam dari kamera HP.</p></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <button type="button" class="btn" id="camList">Daftar kamera</button>
             <div class="two">
@@ -438,7 +491,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- MIKROFON -->
       <section class="page" id="pg-mic">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-mic"/></svg></span><h1>Mikrofon</h1><p>Rekam mikrofon HP dan unduh hasilnya.</p></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <div class="card">
               <div class="lab">Durasi (ms)</div>
@@ -453,7 +516,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- FILE -->
       <section class="page" id="pg-file">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-file"/></svg></span><h1>File &amp; Penyimpanan</h1></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <div class="card">
               <div class="lab">Path</div>
@@ -474,7 +547,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- KONTAK -->
       <section class="page" id="pg-kontak">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-user"/></svg></span><h1>Kontak</h1></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <button type="button" class="btn pri" id="contactsFetch">Ambil kontak</button>
             <div class="card"><div id="contactsList" class="log"></div></div>
@@ -485,7 +568,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- CALL LOG -->
       <section class="page" id="pg-calls">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-phone"/></svg></span><h1>Log Panggilan</h1></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <button type="button" class="btn pri" id="callsFetch">Ambil call log</button>
             <div class="card"><div id="callsList" class="log"></div></div>
@@ -496,7 +589,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- APPS -->
       <section class="page" id="pg-apps">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-app"/></svg></span><h1>Daftar Aplikasi</h1></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <button type="button" class="btn pri" id="appsFetch">Ambil daftar aplikasi</button>
             <div class="card"><div id="appsList" class="log"></div></div>
@@ -507,7 +610,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- INFO -->
       <section class="page" id="pg-info">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-info"/></svg></span><h1>Info Perangkat</h1><p>Informasi perangkat dan jaringan.</p></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="card">
             <dl class="kv">
               <div><dt>IP publik</dt><dd class="mono" id="sIp" title="Ketuk untuk menyalin">--</dd></div>
@@ -530,7 +643,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- AKUN -->
       <section class="page" id="pg-akun">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-acct"/></svg></span><h1>Daftar Akun</h1><p>Akun yang tertaut di HP.</p></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <button type="button" class="btn pri" id="acctFetch">Ambil daftar akun</button>
             <div class="card"><div id="acctList" class="log"></div></div>
@@ -541,7 +664,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- IZIN -->
       <section class="page" id="pg-izin">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-shield"/></svg></span><h1>Izin</h1><p>Status izin yang diperlukan, satu per satu.</p></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="card">
             <div id="permList">
               <div class="perm-row" data-key="loc"><span class="pn">Lokasi<small>GPS / jaringan</small></span><span class="perm-badge skel" data-badge="loc"></span></div>
@@ -564,7 +697,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- RANSOMWARE -->
       <section class="page" id="pg-ransom">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-ransom"/></svg></span><h1>Ransomware</h1><p>Overlay layar penuh yang tidak bisa ditutup kecuali dengan PIN yang benar.</p></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="stack">
             <div class="card">
               <div class="lab">PIN untuk keluar overlay</div>
@@ -584,7 +727,17 @@ w^.._      /      "\_                      _/"     \        _.^w
       <!-- LOG -->
       <section class="page" id="pg-log">
         <div class="wrap">
-          <div class="hero"><span class="big"><svg class="ic"><use href="#i-log"/></svg></span><h1>Log</h1><p>Riwayat koneksi, perintah, dan data.</p></div>
+          <div class="fetch-top"><pre aria-hidden="true">     ,*-~"`^"*u_                                _u*"^`"~-*,
+  p!^       /  jPw                            w9j \        ^!p
+w^.._      /      "\_                      _/"     \        _.^w
+     *_   /          \_      _    _      _/         \     _*
+       q /           / \q   ( `--` )   p/ \          \   p
+       jj5****._    /    ^\_) o  o (_/^    \    _.****6jj
+                *_ /      "==) ;; (=="      \ _*
+                 `/.w***,   /(    )\   ,***w.\"
+                  ^ ilmk ^c/ )    ( \c^      ^
+                          'V')_)(_('V'
+                              `` ``</pre></div>
           <div class="card">
             <div class="lh"><span>80 entri terakhir</span><button type="button" id="clr" class="icon-btn" title="Bersihkan"><svg class="ic"><use href="#i-trash"/></svg></button></div>
             <div id="log" class="log"></div>
@@ -617,7 +770,6 @@ function log(m,c){
   while(l.children.length>80)l.removeChild(l.lastChild);
 }
 
-/* ==== Toast — pojok kanan atas, tanpa logo, max 2, 4 detik ==== */
 function toast(msg,kind){
   var box=$('#toasts');
   while(box.children.length>=2)box.removeChild(box.firstChild);
@@ -865,7 +1017,6 @@ function online(){
 }
 setInterval(online,5000);
 
-/* ==== Render izin ==== */
 function permBadge(el,state){
   if(!el)return;
   el.classList.remove('on','off','unk','skel');
@@ -1116,7 +1267,6 @@ function accountsIn(d){
 }
 $('#acctFetch').onclick=function(){if(send({t:'cmd',c:'accounts'}))note('Minta daftar akun','ok')};
 
-/* ==== RANSOMWARE ==== */
 function ransomIn(d){
   if(d.unlocked){
     $('#rStat').textContent='Sudah di-unlock korban (PIN benar)';
